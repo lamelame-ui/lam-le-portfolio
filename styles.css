@@ -93,6 +93,17 @@ button, a { color: inherit; font: inherit; }
 .project-nav small { font-size: 11px; }
 .project-nav span { font-size: clamp(18px, 2.4vw, 30px); }
 .project-nav a:last-child { text-align: right; }
+.detail-title-block.sr-only, .detail-meta-block.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
 @media (max-width: 760px) {
   .desktop-top { display: none; }
   .mobile-top { display: block; }
