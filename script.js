@@ -1,155 +1,96 @@
 const projects = {
   hermes: {
     id: 'hermes',
-    title: 'After Dark',
-    subtitle: '— The HERMÈS Issue',
+    displayTitle: '“After Dark —\nThe HERMÈS Issue”',
+    title: 'After Dark — The HERMÈS Issue',
     client: 'Harper’s Bazaar Vietnam × Hermès',
-    type: 'Magazine cover & editorial artwork',
+    type: 'Magazine Cover & Editorial Artwork',
     role: 'CGI Artist · 3D Design · Visual Effects',
     year: '2026',
     cover: 'assets/hermes-cover.jpg',
-    description: 'A cover story shaped around a meeting of fashion, landscape and light. Depth mapping, background integration and careful colour work bring the photographed subject into an imagined horizon.',
+    description: 'A commissioned visual project for Harper’s Bazaar Vietnam’s December 2026 issue in collaboration with Hermès, encompassing the magazine cover and accompanying editorial pages. The project brings together fashion imagery and CGI-driven visual treatments to establish a cohesive visual narrative throughout the issue.',
     pages: 4,
-    pageAlt: [
-      'After Dark, the HERMÈS Issue — cover artwork and visual development notes.',
-      'Colour variations and compositing process for the fashion portrait.',
-      'Fashion compositing with mirrored reflections and product integration.',
-      'Project credits and team.'
-    ]
+    pageAlt: ['After Dark — The HERMÈS Issue, project brief and cover artwork.', 'Selected editorial artwork and development.', 'Selected editorial artwork and development.', 'Credits and project closing page.']
   },
   elle: {
     id: 'elle',
+    displayTitle: '“A Stroll”',
     title: 'A Stroll',
-    subtitle: '— ELLE Vietnam',
     client: 'ELLE Vietnam',
-    type: 'Fashion editorial / CGI',
+    type: 'Fashion Editorial / CGI',
     role: 'CGI Artist · 3D Design · Visual Effects',
     year: '2026',
     cover: 'assets/elle-cover.jpg',
-    description: 'A surreal fashion editorial exploring the relationship between couture, digital environments and visual storytelling. The imagery moves through constructed spaces, where digital details extend the photographed world.',
+    description: 'To create a surreal fashion editorial for ELLE Vietnam, exploring the relationship between couture, digital environments and visual storytelling.',
     pages: 7,
-    pageAlt: [
-      'A Stroll — ELLE Vietnam editorial, project brief and selected final images.',
-      'Fashion imagery and colour as a vessel for feeling.',
-      'A figure caught between architecture and illusion, with CGI production notes.',
-      'A fashion scene suspended in an expressive, constructed environment.',
-      'Final portrait and summary of the visual approach.',
-      'A behind-the-scenes image and visual development study.',
-      'ELLE × TRIO Visual credits.'
-    ]
+    pageAlt: ['A Stroll — ELLE Vietnam project brief and selected artwork.', 'Fashion editorial image.', 'CGI production and environment development.', 'Fashion editorial image.', 'Final outcome.', 'Selected editorial artwork.', 'Credits and collaborators.']
   },
   atvncg: {
     id: 'atvncg',
-    title: 'Call Me By Fire',
-    subtitle: '— Special Issue',
+    displayTitle: '“Call Me By Fire —\nSpecial Issue”',
+    title: 'Call Me By Fire — Special Issue',
     client: 'Harper’s Bazaar Vietnam',
-    type: 'Cover design & visual development',
+    type: 'Magazine Cover & Editorial Artwork',
     role: 'CGI Artist · 3D Design · Visual Effects',
     year: '2026',
     cover: 'assets/atvncg-cover.jpg',
-    description: 'A theatrical visual direction for Harper’s Bazaar Vietnam’s special issue. A ruined stage, oversized geometry and dramatic curtains create a shared world for a large ensemble cast.',
+    description: 'The visual direction draws inspiration from the theatrical nature of the show, translating the energy of live performance into a constructed visual environment.',
     pages: 4,
-    pageAlt: [
-      'Call Me By Fire — Harper’s Bazaar Vietnam special issue cover and art direction.',
-      'Stage composition for a large ensemble, with visual development notes.',
-      'CGI production process and final theatrical setting.',
-      'Behind the cover — project credits and collaborators.'
-    ]
+    pageAlt: ['Call Me By Fire — Special Issue, project information and visual direction.', 'A unified composition for 33 performers.', 'CGI production and final theatrical setting.', 'Behind the cover and project credits.']
   }
 };
+const order = ['hermes', 'elle', 'atvncg'];
 
-const storyImages = {
-  hermes: { src: projects.hermes.cover, title: 'After Dark', year: '2026', index: '01' },
-  elle: { src: projects.elle.cover, title: 'A Stroll', year: '2026', index: '02' },
-  atvncg: { src: projects.atvncg.cover, title: 'Call Me By Fire', year: '2026', index: '03' }
-};
-
-function setupReadingProgress() {
-  const fill = document.getElementById('reading-progress-fill');
-  if (!fill) return;
-  const update = () => {
-    const distance = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = distance > 0 ? Math.min(window.scrollY / distance, 1) : 0;
-    fill.style.width = `${progress * 100}%`;
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
+function renderSelectedProject(id) {
+  const project = projects[id] || projects.hermes;
+  const title = document.getElementById('selected-title');
+  if (!title) return;
+  title.textContent = project.displayTitle;
+  document.getElementById('selected-client').textContent = project.client;
+  document.getElementById('selected-type').textContent = project.type;
+  document.getElementById('selected-role').textContent = project.role;
+  document.getElementById('selected-year').textContent = project.year;
+  document.getElementById('selected-description').textContent = project.description;
+  const image = document.getElementById('selected-image');
+  const link = document.getElementById('selected-cover-link');
+  image.src = project.cover;
+  image.alt = project.title;
+  link.href = 'project.html?id=' + project.id;
+  link.setAttribute('aria-label', 'Open ' + project.title);
+  link.classList.remove('is-changing');
+  history.replaceState(null, '', '#work');
 }
 
-function setupMobileNav() {
-  const toggle = document.getElementById('menu-toggle');
-  const nav = document.getElementById('main-nav');
-  if (!toggle || !nav) return;
-  toggle.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    toggle.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-    nav.classList.toggle('is-open', !expanded);
+function setupCarousel() {
+  const next = document.getElementById('next-project');
+  const previous = document.getElementById('previous-project');
+  if (!next || !previous) return;
+  let current = 'hermes';
+  function move(direction) {
+    const index = order.indexOf(current);
+    current = order[(index + direction + order.length) % order.length];
+    const cover = document.getElementById('selected-cover-link');
+    cover.classList.add('is-changing');
+    window.setTimeout(() => renderSelectedProject(current), 160);
+  }
+  next.addEventListener('click', () => move(1));
+  previous.addEventListener('click', () => move(-1));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') move(1);
+    if (event.key === 'ArrowLeft') move(-1);
   });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
-    nav.classList.remove('is-open');
-  }));
+  renderSelectedProject(current);
 }
 
 function setupCvDialog() {
   const dialog = document.getElementById('cv-dialog');
-  const open = document.getElementById('open-cv');
+  const openers = [document.getElementById('open-cv'), document.getElementById('open-cv-mobile')].filter(Boolean);
   const close = document.getElementById('close-cv');
-  if (!dialog || !open || !close) return;
-  open.addEventListener('click', () => dialog.showModal());
+  if (!dialog || !close) return;
+  openers.forEach(button => button.addEventListener('click', () => dialog.showModal()));
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
-  });
-}
-
-function setupStory() {
-  const image = document.getElementById('story-image');
-  const steps = [...document.querySelectorAll('[data-story-step]')];
-  if (!image || !steps.length) return;
-  const name = document.getElementById('story-image-name');
-  const year = document.getElementById('story-image-year');
-  const index = document.getElementById('story-index');
-  const activate = step => {
-    steps.forEach(item => item.classList.toggle('is-active', item === step));
-    const item = storyImages[step.dataset.storyStep];
-    if (!item || image.dataset.project === step.dataset.storyStep) return;
-    image.classList.add('is-changing');
-    window.setTimeout(() => {
-      image.src = item.src;
-      image.alt = `${item.title} — selected visual by Lam Le`;
-      image.dataset.project = step.dataset.storyStep;
-      if (name) name.textContent = item.title;
-      if (year) year.textContent = item.year;
-      if (index) index.textContent = item.index;
-      image.classList.remove('is-changing');
-    }, 160);
-  };
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) activate(visible.target);
-    }, { rootMargin: '-38% 0px -38% 0px', threshold: [0, .25, .5, .75, 1] });
-    steps.forEach(step => observer.observe(step));
-  }
-}
-
-function setupReveals() {
-  const items = document.querySelectorAll('.section-kicker, .about-layout, .work-intro-heading, .project-card, .practice-list > div, .contact-layout');
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: .12 });
-  items.forEach(item => {
-    item.classList.add('reveal');
-    observer.observe(item);
   });
 }
 
@@ -159,52 +100,66 @@ function renderProject() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id') || 'hermes';
   const project = projects[id] || projects.hermes;
-  const order = ['hermes', 'elle', 'atvncg'];
-  const currentIndex = order.indexOf(project.id);
-  const previous = projects[order[(currentIndex + order.length - 1) % order.length]];
-  const next = projects[order[(currentIndex + 1) % order.length]];
+  const index = order.indexOf(project.id);
+  const previous = projects[order[(index + order.length - 1) % order.length]];
+  const next = projects[order[(index + 1) % order.length]];
 
-  document.title = `${project.title} ${project.subtitle} — Lam Le`;
+  document.title = project.title + ' — Lam Le';
   document.getElementById('project-client').textContent = project.client;
-  document.getElementById('project-title').innerHTML = `${project.title} <span>${project.subtitle}</span>`;
+  document.getElementById('project-title').textContent = project.title;
   document.getElementById('project-type').textContent = project.type;
-  document.getElementById('project-year').textContent = project.year;
   document.getElementById('info-client').textContent = project.client;
   document.getElementById('info-type').textContent = project.type;
   document.getElementById('info-role').textContent = project.role;
   document.getElementById('info-year').textContent = project.year;
   document.getElementById('project-description').textContent = project.description;
-  gallery.innerHTML = '';
+
   for (let page = 1; page <= project.pages; page += 1) {
     const figure = document.createElement('figure');
     figure.className = 'project-page-figure';
     const image = document.createElement('img');
     image.className = 'project-page-image';
-    image.src = `assets/${project.id}/page-${page}.jpg`;
-    image.alt = `${project.pageAlt[page - 1]} Page ${page} of ${project.pages}.`;
+    image.src = 'assets/' + project.id + '/page-' + page + '.jpg';
+    image.alt = project.pageAlt[page - 1] + ' Page ' + page + ' of ' + project.pages + '.';
     image.loading = page === 1 ? 'eager' : 'lazy';
     image.decoding = 'async';
     figure.appendChild(image);
     const caption = document.createElement('figcaption');
     caption.className = 'project-page-number';
-    caption.innerHTML = `<span>${project.title}</span><span>${String(page).padStart(2, '0')} / ${String(project.pages).padStart(2, '0')}</span>`;
+    caption.innerHTML = '<span>' + project.title + '</span><span>' + String(page).padStart(2, '0') + ' / ' + String(project.pages).padStart(2, '0') + '</span>';
     figure.appendChild(caption);
     gallery.appendChild(figure);
   }
 
-  const prevLink = document.getElementById('previous-project');
-  const nextLink = document.getElementById('next-project');
-  prevLink.href = `project.html?id=${previous.id}`;
-  nextLink.href = `project.html?id=${next.id}`;
-  document.getElementById('previous-title').textContent = `${previous.title} ${previous.subtitle}`;
-  document.getElementById('next-title').textContent = `${next.title} ${next.subtitle}`;
+  const previousLink = document.getElementById('previous-project-link');
+  const nextLink = document.getElementById('next-project-link');
+  previousLink.href = 'project.html?id=' + previous.id;
+  nextLink.href = 'project.html?id=' + next.id;
+  document.getElementById('previous-title').textContent = previous.title;
+  document.getElementById('next-title').textContent = next.title;
+}
+
+function setupScrollMotion() {
+  document.documentElement.classList.add('has-js');
+  const elements = document.querySelectorAll('.scroll-in');
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach(element => element.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08 });
+  elements.forEach(element => observer.observe(element));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  setupReadingProgress();
-  setupMobileNav();
+  setupCarousel();
   setupCvDialog();
-  setupStory();
-  setupReveals();
+  setupScrollMotion();
   renderProject();
 });
+

@@ -1,176 +1,107 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f7f4">
-    <meta name="description" content="Lam Le is a multidisciplinary visual creative based in Melbourne, Australia, working across visual development, 3D, CGI and VFX.">
-    <meta property="og:title" content="Lam Le — Visual Creative">
-    <meta property="og:description" content="Selected image worlds by Lam Le, Melbourne, Australia.">
-    <meta property="og:image" content="assets/hermes-cover.jpg">
-    <title>Lam Le — Visual Creative</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="preload" as="image" href="assets/hermes-cover.jpg">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
-    <header class="site-header" id="top">
-      <a class="wordmark" href="index.html" aria-label="Lam Le, home"><span>Lam Le</span><small>Portfolio</small></a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span></span><span></span></button>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#about">About Me</a>
-        <a href="#work">Work</a>
-        <button type="button" class="text-button" id="open-cv">CV</button>
-        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Lam Le — Portfolio. Selected works and visual experiments. Melbourne, Australia · 2026.">
+  <meta property="og:title" content="Lam Le — Portfolio">
+  <meta property="og:description" content="Selected Works & Visual Experiments">
+  <meta property="og:image" content="assets/hermes-cover.jpg">
+  <title>Lam Le — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/design-top.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell" id="top">
+    <section class="desktop-top" aria-label="Lam Le portfolio introduction">
+      <img src="assets/design-top.jpg" alt="Lam Le Portfolio, Melbourne, Australia · 2026. About Me, portrait, role and biography." width="1440" height="1800">
+      <span class="anchor-point" id="about" aria-hidden="true"></span>
+      <a class="top-hotspot hotspot-about" href="#about" aria-label="About Me"></a>
+      <a class="top-hotspot hotspot-work" href="#work" aria-label="Work"></a>
+      <button class="top-hotspot hotspot-cv" id="open-cv" type="button" aria-label="CV"></button>
+      <a class="top-hotspot hotspot-contact" href="#contact" aria-label="Contact"></a>
+      <div class="sr-only">
+        <h1>Lam Le — Portfolio</h1>
+        <p>Melbourne, Australia · 2026. Multidisciplinary Visual Creative. Graphic Design / Art Direction / CGI &amp; VFX.</p>
+        <h2>About Me</h2>
+        <p>I’m a multidisciplinary designer and visual creative based in Melbourne, Australia, working across graphic design, visual development, 3D, CGI and VFX.</p>
+        <p>With a background spanning in-house design, agency environments, freelance practice and creative studio work, I explore the relationship between visual storytelling, image-making and creative production.</p>
+        <p>My practice moves between concept and execution, from developing visual ideas and art direction to building digital environments, crafting imagery and producing visual experiences across different media.</p>
+        <p>I’m particularly drawn to fashion, culture, and experimental image-making, where design becomes a way to explore ideas beyond conventional visual boundaries.</p>
+      </div>
+    </section>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-topline">
-          <span>Melbourne, Australia</span>
-          <span>Visual Artist · 2026</span>
-        </div>
-        <div class="hero-main">
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-dot"></span> Multidisciplinary visual creative</p>
-            <h1 id="hero-title">Images with<br><em>another</em> reality.</h1>
-            <p class="hero-summary">Working across image, space and feeling — from visual development to 3D, CGI and VFX.</p>
-            <a class="circle-link" href="#work" aria-label="Explore selected work"><span>Explore<br>selected work</span><b aria-hidden="true">↓</b></a>
-          </div>
-          <div class="hero-art" aria-label="Selected work from Harper's Bazaar Vietnam and Hermès">
-            <div class="hero-art-backdrop"></div>
-            <img src="assets/hermes-cover.jpg" alt="After Dark — Harper's Bazaar Vietnam x Hermès cover, featuring a model in a golden coat at sunset" fetchpriority="high">
-            <span class="hero-art-label">01 / Selected work</span>
-            <span class="hero-art-index">HERMÈS<br>AW 2026</span>
-          </div>
-        </div>
-        <div class="hero-footerline"><span>Visual development</span><span>3D · CGI · VFX</span><span>Graphic design</span></div>
-      </section>
-
-      <section class="about section-wrap" id="about" aria-labelledby="about-title">
-        <div class="section-kicker"><span>01</span><span>About me</span></div>
-        <div class="about-layout">
-          <h2 id="about-title">A practice between<br><em>image</em> and imagination.</h2>
-          <div class="about-copy">
-            <p>I’m a multidisciplinary designer and visual creative based in Melbourne, Australia, working across graphic design, visual development, 3D, CGI and VFX.</p>
-            <p>With a background spanning art-house design, creative environments, freelance practice and creative studio work, I explore the relationship between visual storytelling, image-making and creative production.</p>
-            <p>My practice moves between concept and execution, from developing visual ideas and art direction to building digital environments, crafting imagery and producing visual experiences across different media.</p>
-            <p>I’m particularly drawn to fashion, culture and experimental image-making, where design becomes a way to explore ideas beyond conventional visual boundaries.</p>
-          </div>
+    <section class="mobile-top" aria-label="Lam Le portfolio introduction">
+      <p class="mobile-topline">(Selected Works &amp; Visual Experiments)</p>
+      <header class="mobile-header">
+        <a class="mobile-wordmark" href="#top"><span>Lam Le</span><small>Portfolio</small><span class="mobile-location">Melbourne, Australia · 2026</span></a>
+        <nav class="mobile-nav" aria-label="Main navigation">
+          <a href="#about-mobile">About Me</a>
+          <a href="#work">Work</a>
+          <button id="open-cv-mobile" type="button">CV</button>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <div class="mobile-profile">
+        <img src="assets/design-profile.jpg" alt="Portrait of Lam Le">
+        <div><p>Multidisciplinary Visual Creative</p><p>Graphic Design / Art Direction / CGI &amp; VFX</p></div>
+      </div>
+      <section class="mobile-about" id="about-mobile">
+        <h1>About Me</h1>
+        <div class="mobile-bio">
+          <p>I’m a multidisciplinary designer and visual creative based in Melbourne, Australia, working across graphic design, visual development, 3D, CGI and VFX.</p>
+          <p>With a background spanning in-house design, agency environments, freelance practice and creative studio work, I explore the relationship between visual storytelling, image-making and creative production.</p>
+          <p>My practice moves between concept and execution, from developing visual ideas and art direction to building digital environments, crafting imagery and producing visual experiences across different media.</p>
+          <p>I’m particularly drawn to fashion, culture, and experimental image-making, where design becomes a way to explore ideas beyond conventional visual boundaries.</p>
         </div>
       </section>
+    </section>
 
-      <section class="work-intro section-wrap" id="work" aria-labelledby="work-title">
-        <div class="section-kicker"><span>02</span><span>Selected works</span></div>
-        <div class="work-intro-heading">
-          <h2 id="work-title">Worlds made<br>to <em>be felt.</em></h2>
-          <p>Fashion editorials and cover stories shaped through visual development, 3D design and image-making.</p>
+    <section class="selected-work scroll-in" id="work" aria-labelledby="selected-heading">
+      <div class="selected-inner" aria-live="polite">
+        <div class="project-summary">
+          <h2 id="selected-heading">Selected Works</h2>
+          <h3 id="selected-title">“After Dark —<br>The HERMÈS Issue”</h3>
+          <dl class="selected-meta">
+            <div><dt>CLIENT</dt><dd id="selected-client">Harper’s Bazaar Vietnam × Hermès</dd></div>
+            <div><dt>TYPE</dt><dd id="selected-type">Magazine Cover &amp; Editorial Artwork</dd></div>
+            <div><dt>ROLE</dt><dd id="selected-role">CGI Artist · 3D Design · Visual Effects</dd></div>
+            <div><dt>YEAR</dt><dd id="selected-year">2026</dd></div>
+          </dl>
         </div>
-      </section>
+        <p class="selected-description" id="selected-description">A commissioned visual project for Harper’s Bazaar Vietnam’s December 2026 issue in collaboration with Hermès, encompassing the magazine cover and accompanying editorial pages. The project brings together fashion imagery and CGI-driven visual treatments to establish a cohesive visual narrative throughout the issue.</p>
+        <a class="selected-cover" id="selected-cover-link" href="project.html?id=hermes" aria-label="Open selected project">
+          <img id="selected-image" src="assets/hermes-cover.jpg" alt="After Dark — The HERMÈS Issue">
+        </a>
+      </div>
+      <div class="carousel-controls" aria-label="Selected work controls">
+        <button type="button" id="previous-project" aria-label="Previous project">←</button>
+        <button type="button" id="next-project" aria-label="Next project">→</button>
+      </div>
+    </section>
 
-      <section class="story-section" aria-label="A scroll through selected projects">
-        <div class="story-copy">
-          <article class="story-step is-active" data-story-step="hermes">
-            <span class="step-number">01 / 03</span>
-            <p class="step-client">Harper’s Bazaar Vietnam × Hermès</p>
-            <h3>After Dark<br>— The HERMÈS Issue</h3>
-            <p>A cover story that moves from deep shadow into the warmth of an imagined horizon.</p>
-            <a class="arrow-link" href="project.html?id=hermes">View project <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="story-step" data-story-step="elle">
-            <span class="step-number">02 / 03</span>
-            <p class="step-client">ELLE Vietnam</p>
-            <h3>A Stroll</h3>
-            <p>A surreal fashion editorial where couture and digital space slip into one another.</p>
-            <a class="arrow-link" href="project.html?id=elle">View project <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="story-step" data-story-step="atvncg">
-            <span class="step-number">03 / 03</span>
-            <p class="step-client">Harper’s Bazaar Vietnam</p>
-            <h3>Call Me By Fire<br>— Special Issue</h3>
-            <p>A theatrical world built to hold an ensemble in one continuous visual scene.</p>
-            <a class="arrow-link" href="project.html?id=atvncg">View project <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <div class="story-stage">
-          <div class="story-stage-frame">
-            <img id="story-image" src="assets/hermes-cover.jpg" alt="After Dark — Harper's Bazaar Vietnam x Hermès cover" loading="lazy">
-            <div class="story-image-note"><span id="story-image-name">After Dark</span><span id="story-image-year">2026</span></div>
-          </div>
-          <span class="stage-caption">Selected image / <span id="story-index">01</span></span>
-        </div>
-      </section>
+    <section class="quote-block scroll-in" aria-label="A note on image-making">
+      <p>“Selected Works presents what<br>I make. Philosophy Works<br>traces the questions that<br>shape it: how images affect us,<br>how ideas take form, and what<br>design can make visible.”</p>
+    </section>
 
-      <section class="manifesto" aria-label="Design philosophy">
-        <div class="manifesto-mark" aria-hidden="true">“</div>
-        <p>Selected Works presents what I make. Philosophy Works traces the questions that shape it: how images affect us, how ideas take form, and what design can make visible.</p>
-        <span class="manifesto-credit">A note on image-making</span>
-      </section>
+    <section class="philosophy-work scroll-in" aria-label="Philosophy Works — visual experiments">
+      <img src="assets/design-philosophy.jpg" alt="Philosophy Works: a staggered gallery of visual experiments, publications, typography and design studies, with magenta project captions." width="1440" height="3596" loading="lazy">
+    </section>
 
-      <section class="project-grid-section section-wrap" aria-labelledby="archive-title">
-        <div class="section-kicker"><span>03</span><span>Project archive</span></div>
-        <div class="archive-heading">
-          <h2 id="archive-title">Selected<br><em>projects.</em></h2>
-          <span>2026 / 03 projects</span>
-        </div>
-        <div class="project-grid">
-          <a class="project-card project-card--wide" href="project.html?id=hermes">
-            <div class="project-image"><img src="assets/hermes-cover.jpg" alt="Harper's Bazaar Vietnam x Hermès — After Dark cover artwork" loading="lazy"><span class="project-open" aria-hidden="true">↗</span></div>
-            <div class="project-card-caption"><span>01 — Magazine cover / CGI</span><span>2026</span></div>
-            <h3>After Dark <span>— The HERMÈS Issue</span></h3>
-          </a>
-          <a class="project-card" href="project.html?id=elle">
-            <div class="project-image"><img src="assets/elle-cover.jpg" alt="ELLE Vietnam — A Stroll fashion editorial artwork" loading="lazy"><span class="project-open" aria-hidden="true">↗</span></div>
-            <div class="project-card-caption"><span>02 — Fashion editorial / CGI</span><span>2026</span></div>
-            <h3>A Stroll <span>— ELLE Vietnam</span></h3>
-          </a>
-          <a class="project-card" href="project.html?id=atvncg">
-            <div class="project-image"><img src="assets/atvncg-cover.jpg" alt="Harper's Bazaar Vietnam — Call Me By Fire special issue cover artwork" loading="lazy"><span class="project-open" aria-hidden="true">↗</span></div>
-            <div class="project-card-caption"><span>03 — Cover / Visual development</span><span>2026</span></div>
-            <h3>Call Me By Fire <span>— Special Issue</span></h3>
-          </a>
-        </div>
-      </section>
+    <div class="contact-anchor" id="contact" aria-hidden="true"></div>
+  </main>
 
-      <section class="practice section-wrap" aria-labelledby="practice-title">
-        <div class="section-kicker"><span>04</span><span>Practice</span></div>
-        <div class="practice-layout">
-          <h2 id="practice-title">From first idea<br>to <em>final image.</em></h2>
-          <div class="practice-list">
-            <div><span>01</span><h3>Visual development</h3><p>Finding the visual language, setting and details that give an idea its own world.</p></div>
-            <div><span>02</span><h3>Image-making</h3><p>Combining photography, 3D, lighting and compositing into one coherent frame.</p></div>
-            <div><span>03</span><h3>Art direction</h3><p>Guiding images from the initial concept through to a considered final result.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact section-wrap" id="contact" aria-labelledby="contact-title">
-        <div class="section-kicker"><span>05</span><span>Contact</span></div>
-        <div class="contact-layout">
-          <h2 id="contact-title">Let’s make<br><em>something felt.</em></h2>
-          <div class="contact-note"><p>Available for visual development, fashion imagery, CGI and VFX collaborations.</p><span>Melbourne, Australia<br>Working worldwide</span></div>
-        </div>
-        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-      </section>
-    </main>
-
-    <footer class="site-footer"><a class="footer-mark" href="#top">Lam Le</a><span>© 2026 Lam Le</span><span>Melbourne, Australia</span><a href="#top" aria-label="Back to top">↑</a></footer>
-
-    <dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-title">
-      <button class="dialog-close" id="close-cv" type="button" aria-label="Close CV">×</button>
-      <p class="eyebrow">CV / Selected practice</p>
-      <h2 id="cv-title">Lam Le</h2>
-      <p class="cv-location">Multidisciplinary visual creative · Melbourne, Australia</p>
-      <div class="cv-rule"></div>
-      <dl class="cv-details">
-        <div><dt>Practice</dt><dd>Graphic design · Visual development · 3D · CGI · VFX</dd></div>
-        <div><dt>Focus</dt><dd>Fashion, culture and experimental image-making</dd></div>
-        <div><dt>Selected clients</dt><dd>ELLE Vietnam · Harper’s Bazaar Vietnam · Hermès</dd></div>
-        <div><dt>Selected work</dt><dd>“A Stroll” · “After Dark” · “Call Me By Fire”</dd></div>
-      </dl>
-    </dialog>
-  </body>
+  <dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-title">
+    <button class="dialog-close" id="close-cv" type="button" aria-label="Close CV">×</button>
+    <p class="dialog-kicker">CV</p>
+    <h2 id="cv-title">Lam Le</h2>
+    <p>Melbourne, Australia · 2026</p>
+    <p>Multidisciplinary Visual Creative</p>
+    <p>Graphic Design / Art Direction / CGI &amp; VFX</p>
+  </dialog>
+</body>
 </html>
+
