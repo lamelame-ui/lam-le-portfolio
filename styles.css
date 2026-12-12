@@ -73,7 +73,7 @@ button, a { color: inherit; font: inherit; }
 .detail-wordmark { text-decoration: none; font-size: 32px; line-height: 1; }
 .detail-wordmark span { display: block; text-align: center; font-size: 12px; }
 .detail-back { text-decoration: none; font-size: 15px; }
-.detail-main { max-width: 1440px; margin: 0 auto; padding: 86px 8vw 110px; }
+.detail-main { max-width: 1440px; margin: 0 auto; padding: 0 4.2vw 110px; }
 .detail-title-block { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; margin-bottom: 36px; }
 .detail-kicker { grid-column: 1 / -1; margin: 0; font-size: 14px; }
 .detail-title-block h1 { margin: 0; max-width: 900px; font-size: clamp(38px, 5.8vw, 84px); font-weight: 400; letter-spacing: -.045em; line-height: .96; }
@@ -84,7 +84,7 @@ button, a { color: inherit; font: inherit; }
 .detail-meta-block dt { font-size: 11px; }
 .detail-meta-block dd { margin: 0; font-size: 15px; line-height: 1.25; }
 .detail-description { max-width: 560px; margin: 0; font-size: 17px; line-height: 1.4; }
-.project-pages { display: grid; justify-items: center; gap: 62px; }
+.project-pages { display: grid; justify-items: center; gap: 32px; }
 .project-page-figure { width: min(100%, 1000px); margin: 0; }
 .project-page-image { display: block; width: 100%; height: auto; }
 .project-page-number { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; }
@@ -112,7 +112,7 @@ button, a { color: inherit; font: inherit; }
   .philosophy-work img { width: 720px; max-width: none; }
   .detail-header { padding: 22px 20px; }
   .detail-wordmark { font-size: 25px; }
-  .detail-main { padding: 56px 20px 80px; }
+  .detail-main { padding: 0 20px 80px; }
   .detail-title-block { display: block; margin-bottom: 28px; }
   .detail-title-block h1 { margin: 22px 0 18px; font-size: clamp(36px, 10vw, 58px); }
   .detail-type { font-size: 14px; }

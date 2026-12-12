@@ -125,7 +125,7 @@ function renderProject() {
     image.decoding = 'async';
     figure.appendChild(image);
     const caption = document.createElement('figcaption');
-    caption.className = 'project-page-number';
+    caption.className = 'project-page-number sr-only';
     caption.innerHTML = '<span>' + project.title + '</span><span>' + String(page).padStart(2, '0') + ' / ' + String(project.pages).padStart(2, '0') + '</span>';
     figure.appendChild(caption);
     gallery.appendChild(figure);
