@@ -118,7 +118,8 @@ button, a { color: inherit; font: inherit; }
 .philosophy-mask, .philosophy-item { position: absolute; display: block; }
 .philosophy-mask { z-index: 1; background: #fff; }
 .philosophy-item {
-  z-index: 2; background-image: url("assets/design-philosophy.jpg"); background-repeat: no-repeat;
+  z-index: 2; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  background-image: url("assets/design-philosophy.jpg"); background-repeat: no-repeat;
   background-size: 100cqw auto; background-position: calc(0px - var(--x)) calc(0px - var(--y));
   animation: philosophy-drift var(--duration) ease-in-out var(--delay) infinite alternate;
   will-change: transform;
