@@ -35,7 +35,7 @@ button, a { color: inherit; font: inherit; }
 .selected-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .28s ease, transform .5s ease; }
 .selected-cover:hover img { transform: scale(1.012); }
 .selected-cover.is-changing img { opacity: 0; }
-.carousel-controls { position: absolute; inset: 0; pointer-events: none; }
+.carousel-controls { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .carousel-controls button { position: absolute; top: 35.1cqw; width: 4cqw; height: 4cqw; display: grid; place-items: center; padding: 0; border: 0; background: transparent; font-size: 3.4cqw; line-height: 1; cursor: pointer; pointer-events: auto; transition: transform .2s ease; }
 .carousel-controls button:hover { transform: translateX(4px); }
 .carousel-controls button:first-child { left: 1.6cqw; }
@@ -104,11 +104,48 @@ button, a { color: inherit; font: inherit; }
   white-space: nowrap !important;
   border: 0 !important;
 }
+.selected-window { position: absolute; inset: 0; overflow: hidden; }
+.selected-track {
+  position: absolute; inset: 0 auto 0 0; z-index: 1; display: flex; width: 300%;
+  transform: translateX(-33.333333%); transition: transform .84s cubic-bezier(.22,.72,.2,1);
+  will-change: transform;
+}
+.selected-track.no-transition { transition: none !important; }
+.selected-inner { position: relative; inset: auto; flex: 0 0 33.333333%; width: 33.333333%; height: 100%; }
+.selected-cover img { opacity: 1; }
+.philosophy-visual { position: relative; width: 100%; aspect-ratio: 1440 / 3596; overflow: hidden; container-type: inline-size; }
+.philosophy-background { display: block; width: 100%; height: auto; }
+.philosophy-mask, .philosophy-item { position: absolute; display: block; }
+.philosophy-mask { z-index: 1; background: #fff; }
+.philosophy-item {
+  z-index: 2; background-image: url("assets/design-philosophy.jpg"); background-repeat: no-repeat;
+  background-size: 100cqw auto; background-position: calc(0px - var(--x)) calc(0px - var(--y));
+  animation: philosophy-drift var(--duration) ease-in-out var(--delay) infinite alternate;
+  will-change: transform;
+}
+@keyframes philosophy-drift {
+  0% { transform: translate(0, 0) rotate(0); }
+  34% { transform: translate(var(--dx), var(--ndy)) rotate(.12deg); }
+  68% { transform: translate(var(--ndx), var(--dy)) rotate(-.12deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+.detail-main { width: 100%; max-width: 1440px; padding: 0; }
+.project-pages { display: block; width: 100%; }
+.project-artboard { position: relative; width: 100%; max-width: 1440px; aspect-ratio: 1440 / 7425; margin: 0 auto; overflow: hidden; background: #fff; }
+.project-artboard-image { display: block; width: 100%; height: 100%; object-fit: fill; }
+.project-artboard-gif { position: absolute; z-index: 1; display: block; max-width: none; object-fit: fill; }
+.project-hotspot { position: absolute; z-index: 2; display: block; background: transparent; }
+.project-hotspot:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.project-hotspot-home { top: .4%; right: 2%; width: 12%; height: 1.5%; }
+.project-hotspot-previous { left: 3%; bottom: 3.2%; width: 22%; height: 1.7%; }
+.project-hotspot-next { right: 3%; bottom: 3.2%; width: 22%; height: 1.7%; }
 @media (max-width: 760px) {
   .desktop-top { display: none; }
   .mobile-top { display: block; }
   .selected-work { height: auto; min-height: 0; padding: 45px 20px 32px; }
-  .selected-inner { position: relative; display: flex; flex-direction: column; gap: 24px; }
+  .selected-window { position: relative; inset: auto; height: auto; }
+  .selected-track { position: relative; inset: auto; }
+  .selected-inner { position: relative; display: flex; flex-direction: column; gap: 24px; height: auto; }
   .project-summary, .selected-cover, .selected-description { position: static; width: 100%; }
   .project-summary h2 { margin-bottom: 24px; font-size: 20px; }
   .project-summary h3 { min-height: 0; margin-bottom: 24px; font-size: 26px; }
@@ -120,10 +157,10 @@ button, a { color: inherit; font: inherit; }
   .quote-block { min-height: 0; padding: 26px 0 60px; }
   .quote-block p { font-size: clamp(38px, 11.4vw, 68px); line-height: 1.04; letter-spacing: -.04em; }
   .philosophy-work { overflow-x: auto; }
-  .philosophy-work img { width: 720px; max-width: none; }
+  .philosophy-visual { width: 720px; max-width: none; }
   .detail-header { padding: 22px 20px; }
   .detail-wordmark { font-size: 25px; }
-  .detail-main { padding: 0 20px 80px; }
+  .detail-main { padding: 0; }
   .detail-title-block { display: block; margin-bottom: 28px; }
   .detail-title-block h1 { margin: 22px 0 18px; font-size: clamp(36px, 10vw, 58px); }
   .detail-type { font-size: 14px; }
@@ -137,5 +174,6 @@ button, a { color: inherit; font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .philosophy-item { animation: none; }
 }
 

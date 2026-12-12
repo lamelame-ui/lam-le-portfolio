@@ -7,7 +7,7 @@
   <meta name="description" content="Lam Le — Portfolio. Selected works and visual experiments. Melbourne, Australia · 2026.">
   <meta property="og:title" content="Lam Le — Portfolio">
   <meta property="og:description" content="Selected Works & Visual Experiments">
-  <meta property="og:image" content="assets/hermes-cover.jpg">
+  <meta property="og:image" content="assets/projects/hermes/cover.jpg">
   <title>Lam Le — Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" href="assets/design-top.jpg">
@@ -60,8 +60,10 @@
       </section>
     </section>
 
-    <section class="selected-work scroll-in" id="work" aria-labelledby="selected-heading">
-      <div class="selected-inner" aria-live="polite">
+    <section class="selected-work scroll-in" id="work" aria-label="Selected Works project slider">
+      <div class="selected-window" id="selected-window">
+        <div class="selected-track" id="selected-track" aria-live="off">
+          <article class="selected-inner is-current">
         <div class="project-summary">
           <h2 id="selected-heading">Selected Works</h2>
           <h3 id="selected-title">“After Dark —<br>The HERMÈS Issue”</h3>
@@ -76,7 +78,10 @@
         <a class="selected-cover" id="selected-cover-link" href="project.html?id=hermes" aria-label="Open selected project">
           <img id="selected-image" src="assets/hermes-cover.jpg" alt="After Dark — The HERMÈS Issue">
         </a>
+          </article>
+        </div>
       </div>
+      <p class="sr-only" id="selected-announcement" aria-live="polite">After Dark — The HERMÈS Issue</p>
       <div class="carousel-controls" aria-label="Selected work controls">
         <button type="button" id="previous-project" aria-label="Previous project">←</button>
         <button type="button" id="next-project" aria-label="Next project">→</button>
@@ -88,7 +93,7 @@
     </section>
 
     <section class="philosophy-work scroll-in" aria-label="Philosophy Works — visual experiments">
-      <img src="assets/design-philosophy.jpg" alt="Philosophy Works: a staggered gallery of visual experiments, publications, typography and design studies, with magenta project captions." width="1440" height="3596" loading="lazy">
+      <p class="sr-only">Philosophy Works: a staggered gallery of visual experiments, publications, typography and design studies, with magenta project captions.</p>
     </section>
 
     <div class="contact-anchor" id="contact" aria-hidden="true"></div>
