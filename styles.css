@@ -157,6 +157,14 @@ button, a { color: inherit; font: inherit; }
 .project-artboard-gif { position: absolute; z-index: 1; display: block; max-width: none; object-fit: contain; }
 .project-frame { position: absolute; overflow: hidden; background: white; }
 .project-frame img { display: block; position: absolute; height: auto; max-width: none; }
+/* Keep the caption gap and the film's native aspect ratio at every screen width. */
+.project-film {
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 0 0 2px var(--paper);
+  scroll-margin-top: 8vh;
+}
+.project-film video { display: block; width: 100%; height: auto; object-fit: contain; background: #000; }
 .project-lettering { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .project-hotspot { position: absolute; z-index: 2; display: block; background: transparent; }
 .project-hotspot:focus-visible { outline: 2px solid #111; outline-offset: 2px; }

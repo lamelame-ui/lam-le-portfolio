@@ -82,6 +82,11 @@ const projects = {
     role: 'CGI Concept Development · Environment Design · Set Design · CGI Compositing & Design', year: '2026',
     cover: 'assets/projects/sbhn-couture/cover.jpg',
     description: 'A CGI fashion film project for Harper’s Bazaar Vietnam, spanning concept development, environment design and digital set production.',
+    // Bounds of the still above "BUILDING THE ENVIRONMENT" on the 1440 × 8491 artboard.
+    film: {
+      file: 'sbhn-couture.mp4', poster: 'sbhn-couture-poster.jpg',
+      x: 348, y: 1015, width: 1050, height: 623, videoWidth: 1276, videoHeight: 720
+    },
     artboard: 'assets/projects/sbhn-couture/artboard.jpg', height: 8491, media: [
       ['sbhn-01.gif', 2.500, 34.883, 50.000, 10.623],
       ['sbhn-02.gif', 19.834, 50.000, 37.310, 7.927],
@@ -254,6 +259,30 @@ function renderProject() {
   image.height = project.height;
   image.fetchPriority = 'high';
   artboard.appendChild(image);
+
+  if (project.film) {
+    const film = project.film;
+    const folder = 'assets/projects/' + project.id + '/media/';
+    const frame = document.createElement('div');
+    frame.id = 'film';
+    frame.className = 'project-frame project-film';
+    frame.style.left = film.x / 1440 * 100 + '%';
+    frame.style.top = film.y / project.height * 100 + '%';
+    frame.style.width = film.width / 1440 * 100 + '%';
+    frame.style.height = film.height / project.height * 100 + '%';
+
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.width = film.videoWidth;
+    video.height = film.videoHeight;
+    video.setAttribute('aria-label', project.title);
+    video.poster = folder + film.poster;
+    video.src = folder + film.file;
+    frame.appendChild(video);
+    artboard.appendChild(frame);
+  }
 
   project.media.forEach(([file, left, top, width, height]) => {
     const gif = document.createElement('img');
