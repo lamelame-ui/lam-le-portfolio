@@ -148,6 +148,53 @@ function projectUrl(id) {
   return 'project.html?id=' + encodeURIComponent(id) + '&v=projects-1215-1';
 }
 
+function setupWorkIndex() {
+  const root = document.getElementById('index');
+  if (!root) return;
+  const buttons = [...root.querySelectorAll('button[aria-controls]')];
+  const lists = [...root.querySelectorAll('.index-list')];
+
+  function select(list, link) {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === list.id));
+    }
+    for (const panel of lists) panel.hidden = panel !== list;
+    root.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    link?.setAttribute('aria-current', 'true');
+  }
+
+  // Keep both yellow selections when returning from a project, but open a
+  // fresh visit with no active category and an empty right column.
+  const saved = history.state?.workIndex;
+  if (saved && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    const list = lists.find(panel => panel.id === saved.list);
+    if (list) select(list, list.querySelectorAll('a')[saved.row]);
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const list = document.getElementById(button.getAttribute('aria-controls'));
+      if (list.hidden) select(list);
+    });
+  }
+
+  for (const list of lists) {
+    list.querySelectorAll('a').forEach((link, row) => {
+      link.addEventListener('click', event => {
+        select(list, link);
+        history.replaceState({ ...history.state, workIndex: { list: list.id, row } }, '');
+        // Preserve normal fragment scrolling, new tabs and modified clicks.
+        if (link.hash === '#philosophy' || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey || event.button !== 0) return;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          event.preventDefault();
+          // Allow the yellow selection to paint before leaving the homepage.
+          window.setTimeout(() => location.assign(link.href), 140);
+        }
+      });
+    });
+  }
+}
+
 function makeSlide(project, current = false) {
   const slide = document.createElement('article');
   slide.className = 'selected-inner' + (current ? ' is-current' : '');
@@ -421,6 +468,7 @@ function setupScrollMotion() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupWorkIndex();
   setupCarousel();
   setupCvDialog();
   setupScrollMotion();

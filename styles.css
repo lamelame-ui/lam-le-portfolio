@@ -22,6 +22,53 @@ button, a { color: inherit; font: inherit; }
 .hotspot-cv { left: 72.5%; top: 3.3%; width: 5.8%; height: 3.2%; }
 .hotspot-contact { left: 84%; top: 3.3%; width: 11%; height: 3.2%; }
 .mobile-top { display: none; }
+/* The Index occupies y=1814.346…2388.693 on the 1440-unit Illustrator page.
+   Each outlined row includes its original spacing and a 27-unit baseline. */
+.work-index {
+  --index-yellow: #fcee21;
+  --unit: calc(100cqw / 1440);
+  position: relative;
+  margin-top: calc(14.346 * var(--unit));
+  aspect-ratio: 1440 / 574.347;
+  background: #999;
+  color: #000;
+}
+.work-index :is(h2,h3,button,a) {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+}
+.work-index :is(a,button) { cursor: pointer; }
+.work-index :is(a,button):focus-visible { outline: 2px solid #111; outline-offset: 1px; }
+.work-index :is([aria-pressed="true"],[aria-current="true"],a:active) { color: var(--index-yellow); }
+@media (hover: hover) {
+  .work-index button[aria-pressed="false"]:hover { opacity: .72; }
+  .index-list a:hover { color: var(--index-yellow); }
+}
+.index-options, .index-list { position: absolute; }
+.index-options { left: calc(40.571 * var(--unit)); top: calc(86.51 * var(--unit)); width: calc(550 * var(--unit)); }
+.index-options h2 { margin-bottom: calc(18.494 * var(--unit)); }
+.index-options button:first-of-type { margin-bottom: calc(36 * var(--unit)); }
+.index-list { left: calc(773.681 * var(--unit)); top: calc(89.764 * var(--unit)); width: calc(650 * var(--unit)); }
+.index-list h3 { margin-bottom: calc(36 * var(--unit)); }
+#list-experimental { top: calc(15.964 * var(--unit)); }
+.work-index svg { display: block; width: 100%; height: auto; fill: currentColor; pointer-events: none; }
+@media (min-width: 761px) {
+  .work-index :is(h2,h3,button,a) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
 .selected-work { position: relative; height: 64.45cqw; background: #fff; }
 .selected-inner { position: absolute; inset: 0; }
 .project-summary { position: absolute; left: 12.5cqw; top: 7.15cqw; width: 25.5cqw; }
@@ -251,6 +298,26 @@ html:has(.cv-dialog[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .desktop-top { display: none; }
   .mobile-top { display: block; }
+  .work-index {
+    display: grid;
+    grid-template-columns: 43% minmax(0, 1fr);
+    align-items: start;
+    gap: 4.8%;
+    margin: 0;
+    padding: 26px 3.6% 30px;
+    aspect-ratio: auto;
+  }
+  .work-index svg { display: none; }
+  .index-options, .index-list { position: static; width: auto; min-width: 0; }
+  .index-options { font-size: clamp(13px,3.65vw,21px); line-height: 1.1; }
+  .index-options h2 { margin-bottom: 8px; font-size: 1.08em; }
+  .index-options button:first-of-type { margin-bottom: 12px; }
+  .index-options button > span { display: flex; justify-content: space-between; gap: 4px; }
+  .index-options button > span > span { flex-shrink: 0; }
+  .index-list { font: bold clamp(12px,3.35vw,19px)/1.14 'Courier New',monospace; overflow-wrap: anywhere; }
+  .index-list h3 { font-size: inherit; margin-bottom: 14px; }
+  .work-index :is(a,button) { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 6px 0; }
+  .index-options button > span { width: 100%; }
   .selected-work { height: auto; min-height: 0; padding: 45px 20px 32px; }
   .selected-window { position: relative; inset: auto; height: auto; }
   .selected-track { position: relative; inset: auto; }
