@@ -126,19 +126,26 @@ const projects = {
     coverAspect: '1.905 / 1',
     description: 'A collection of BAEMIN work from 2020 to 2023, spanning brand campaigns, visual identities, digital content, illustration and interactive experiences.',
     opening: { height: 645, resumeY: 210, alt: 'BAEMIN — Selected Works 2020–2023, project details and campaign artwork' },
-    artboard: 'assets/projects/baemin/artboard.jpg', height: 14400, media: [
-      ['baemin-01.gif', 78.630, 33.707, 18.662, 3.197],
-      ['baemin-02.gif', 58.213, 33.707, 18.980, 3.252],
-      ['baemin-03.gif', 78.630, 37.170, 18.662, 3.197],
-      ['baemin-04.gif', 58.531, 37.170, 18.662, 3.197],
-      ['baemin-05.gif', 60.229, 12.301, 36.993, 2.375]
+    film: {
+      file: 'baemin-ar.mp4', poster: 'baemin-ar-poster.jpg',
+      x: 36, y: 4492.767, width: 559.864, height: 995.314, videoWidth: 576, videoHeight: 1024,
+      anchorMargin: '2.5vh'
+    },
+    // The five stills and the black rectangle are omitted from this export.
+    // Use the 14400-unit body, excluding the 545 units restored in the opening.
+    artboard: 'assets/projects/baemin/artboard.jpg?v=1215-1', height: 14400, media: [
+      ['baemin-05.gif?v=1215-1', 60.229191, 8.984637, 36.993022, 2.465321],
+      ['baemin-02.gif', 58.213094, 31.199768, 18.979645, 3.374817],
+      ['baemin-01.gif', 78.629956, 31.199775, 18.661762, 3.317647],
+      ['baemin-04.gif', 58.531011, 34.794027, 18.661762, 3.317647],
+      ['baemin-03.gif', 78.629956, 34.794027, 18.661762, 3.317647]
     ]
   }
 };
 const order = ['hermes', 'elle', 'la-peinture', 'atvncg', 'thi-qua-khu', 'proudly-vietnamese', 'lofficiel-2024', 'snow-white', 'sbhn-couture', 'budweiser-2025', 'baemin'];
 
 function projectUrl(id) {
-  return 'project.html?id=' + encodeURIComponent(id) + '&v=projects-1214-1';
+  return 'project.html?id=' + encodeURIComponent(id) + '&v=projects-1215-1';
 }
 
 function makeSlide(project, current = false) {
