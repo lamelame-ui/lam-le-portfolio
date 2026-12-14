@@ -38,14 +38,20 @@ const projects = {
     role: 'Motion Graphic Design · Album Artwork · Custom Lettering · Visual Asset Design · Art Direction', year: '2026',
     cover: 'assets/projects/thi-qua-khu/cover.jpg',
     description: 'A visual identity and motion graphics project for Lynk Lee, combining album artwork, custom lettering and designed visual assets.',
-    artboard: 'assets/projects/thi-qua-khu/artboard.jpg', height: 8491, media: [],
-    motion: Array.from({ length: 12 }, (_, index) => {
-      const number = String(index + 1).padStart(2, '0');
-      return {
-        file: `assets/projects/thi-qua-khu/motion/frame-${number}.mp4`,
-        poster: `assets/projects/thi-qua-khu/motion/posters/frame-${number}.jpg`
-      };
-    })
+    artboard: 'assets/projects/thi-qua-khu/inline/type.svg', height: 8490.87, media: [],
+    // Illustrator stacking order. Each row is the clip box (x, y, w, h), then the
+    // source offset inside that box and the scaled width of the untrimmed file.
+    frames: [
+      ['album.jpg', 570.442, 259.843, 831.901, 805.628, -0.001815, -1.712088, 831.901878, 'Thì Quá Khứ — Lynk Lee, album artwork'],
+      ['frame-09.gif', 35.275, 6006.286, 1085.362, 812.667, -0.000681, -67.834964, 1085.363579, 'The hallway'],
+      ['frame-02.gif', 400.753, 1187.004, 1001.591, 1169.355, 0.000571, -82.63236, 1001.589966, 'A Room Trapped in the Past — eight scenes'],
+      ['frame-03.gif', 0.0, 2256.773, 1016.414, 763.58, 0.0, -508.20594, 1016.413498, 'The Room'],
+      ['frame-04.gif', 319.449, 3086.504, 1120.55, 785.134, 0.00089, -104.964643, 1119.620609, 'Living room'],
+      ['frame-05.gif', 318.12, 3828.719, 1098.335, 784.328, -0.000554, -106.954318, 1096.963596, 'Bedroom'],
+      ['frame-07.gif', 316.873, 4542.814, 1113.378, 865.64, 0.000261, -161.317938, 1152.266407, 'Waiting room'],
+      ['frame-08.gif', 375.774, 5360.904, 1040.204, 703.436, -0.000288, -598.117881, 1040.204048, 'Crying room'],
+      ['frame-06.gif', 340.156, 6818.953, 1099.844, 1297.568, -0.000452, -76.893719, 1098.471355, 'Room map']
+    ]
   },
   'proudly-vietnamese': {
     id: 'proudly-vietnamese', displayTitle: '“Proudly Vietnamese”', title: 'Proudly Vietnamese', client: 'L’Officiel Vietnam',
@@ -259,28 +265,28 @@ function renderProject() {
     artboard.appendChild(gif);
   });
 
-  const content = [artboard];
-  if (project.motion) {
-    const motionGallery = document.createElement('section');
-    motionGallery.className = 'motion-gallery';
-    motionGallery.setAttribute('aria-label', 'Thì Quá Khứ motion visuals');
-    project.motion.forEach(({ file, poster }, index) => {
-      const figure = document.createElement('figure');
-      figure.className = 'motion-video-card';
-      const video = document.createElement('video');
-      video.className = 'motion-video';
-      video.muted = true;
-      video.autoplay = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = 'none';
-      video.poster = poster;
-      video.dataset.src = file;
-      video.setAttribute('aria-label', `Thì Quá Khứ visualizer sequence ${index + 1}`);
-      figure.appendChild(video);
-      motionGallery.appendChild(figure);
-    });
-    content.push(motionGallery);
+  if (project.frames) {
+    image.classList.add('project-lettering');
+    image.alt = project.title + ' — project credits and story';
+    for (const [file, x, y, w, h, left, top, width, label] of project.frames) {
+      const frame = document.createElement('div');
+      frame.className = 'project-frame';
+      frame.style.left = x / 1440 * 100 + '%';
+      frame.style.top = y / project.height * 100 + '%';
+      frame.style.width = w / 1440 * 100 + '%';
+      frame.style.height = h / project.height * 100 + '%';
+
+      const source = document.createElement('img');
+      source.alt = label;
+      source.loading = file.endsWith('.gif') ? 'lazy' : 'eager';
+      source.decoding = 'async';
+      source.style.left = left / w * 100 + '%';
+      source.style.top = top / h * 100 + '%';
+      source.style.width = width / w * 100 + '%';
+      source.src = 'assets/projects/' + project.id + '/inline/' + file;
+      frame.appendChild(source);
+      artboard.appendChild(frame);
+    }
   }
 
   const home = document.createElement('a');
@@ -296,100 +302,7 @@ function renderProject() {
   nextLink.href = 'project.html?id=' + next.id;
   nextLink.setAttribute('aria-label', 'Next project: ' + next.title);
   artboard.append(home, previousLink, nextLink);
-  gallery.replaceChildren(...content);
-  setupMotionVideos(gallery);
-}
-
-function setupMotionVideos(container) {
-  const videos = [...container.querySelectorAll('.motion-video')];
-  if (!videos.length) return;
-
-  const loadAndPlay = video => {
-    if (!video.src) {
-      video.src = video.dataset.src;
-      video.load();
-    }
-    video.play().catch(() => {});
-  };
-
-  if (!('IntersectionObserver' in window)) {
-    videos.forEach(loadAndPlay);
-    return;
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) loadAndPlay(entry.target);
-      else entry.target.pause();
-    });
-  }, { rootMargin: '120px 0px', threshold: 0.15 });
-  videos.forEach(video => observer.observe(video));
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) videos.forEach(video => video.pause());
-    else videos.forEach(video => {
-      const bounds = video.getBoundingClientRect();
-      if (bounds.bottom > -120 && bounds.top < window.innerHeight + 120) loadAndPlay(video);
-    });
-  });
-}
-
-function setupPhilosophyFloat() {
-  const section = document.querySelector('.philosophy-work');
-  if (!section) return;
-  const items = [
-    ['Fringe Furniture Show Melbourne', 430, 59, 385, 274, -15, 10, 42],
-    ['Experimental Typography — “I Think I’m Feeling Too Much to Write Properly”', 996, 48, 410, 385, 17, 12, 48],
-    ['Draw Me a Flower — Experimental Typography', 28, 390, 470, 390, -14, -12, 39],
-    ['Who Is Speaking Thus? Documentary Photography', 768, 526, 396, 274, 16, -12, 50],
-    ['Made in Hallyu publication', 370, 906, 470, 353, -17, 10, 45],
-    ['DSC Identity Design', 940, 1031, 374, 266, 14, -11, 40],
-    ['A’Beckett Sports Precinct', 28, 1350, 410, 352, 16, 12, 46],
-    ['From Gallery to Book — The Raw Humor of the Life Model', 714, 1358, 412, 389, -14, -12, 43],
-    ['Is This Collingwood?', 255, 1913, 386, 308, 15, 12, 49],
-    ['Before Words — Reading Sound publication', 774, 1810, 602, 416, -17, 12, 52],
-    ['100 Generated Skies — Socially Responsive Ads', 30, 2322, 390, 306, 14, -12, 41],
-    ['State Library design studies', 830, 2283, 575, 364, -15, 11, 47]
-  ];
-  const visual = document.createElement('div');
-  visual.className = 'philosophy-visual';
-  visual.setAttribute('aria-label', 'Philosophy Works, selected image-making and design studies');
-  const source = document.createElement('img');
-  source.className = 'philosophy-background';
-  source.src = 'assets/design-philosophy.jpg';
-  source.alt = '';
-  source.width = 2880;
-  source.height = 7192;
-  source.loading = 'lazy';
-  source.setAttribute('aria-hidden', 'true');
-  visual.appendChild(source);
-  items.forEach(([label, x, y, width, height, dx, dy, duration], index) => {
-    const mask = document.createElement('span');
-    mask.className = 'philosophy-mask';
-    const item = document.createElement('span');
-    item.className = 'philosophy-item';
-    item.setAttribute('role', 'img');
-    item.setAttribute('aria-label', label);
-    const px = value => (value / 1440 * 100).toFixed(4) + 'cqw';
-    item.style.cssText = `--x:${px(x)};--y:${px(y)};--w:${px(width)};--h:${px(height)};--dx:${px(dx)};--dy:${px(dy)};--ndx:${px(-dx)};--ndy:${px(-dy)};--dx38:${px(dx * .383)};--dx71:${px(dx * .707)};--dx92:${px(dx * .924)};--ndx38:${px(-dx * .383)};--ndx71:${px(-dx * .707)};--ndx92:${px(-dx * .924)};--dy38:${px(dy * .383)};--dy71:${px(dy * .707)};--dy92:${px(dy * .924)};--ndy38:${px(-dy * .383)};--ndy71:${px(-dy * .707)};--ndy92:${px(-dy * .924)};--duration:${duration}s;--delay:${(index % 4) * -1.75}s;`;
-    mask.style.cssText = `left:${px(x)};top:${px(y)};width:${px(width)};height:${px(height)};`;
-    visual.append(mask, item);
-  });
-  const footer = document.createElement('footer');
-  footer.className = 'philosophy-footer';
-  [
-    ['footer-home', '#top', 'Homepage'],
-    ['footer-phone', 'tel:+61414261842', 'Call Lam Le at +61 414 261 842'],
-    ['footer-email', 'mailto:lelam281197@gmail.com', 'Email Lam Le at lelam281197@gmail.com']
-  ].forEach(([className, href, label]) => {
-    const link = document.createElement('a');
-    link.className = className;
-    link.href = href;
-    link.setAttribute('aria-label', label);
-    if (className === 'footer-email') link.id = 'contact';
-    footer.appendChild(link);
-  });
-  visual.appendChild(footer);
-  section.replaceChildren(visual);
+  gallery.replaceChildren(artboard);
 }
 
 function setupScrollMotion() {
@@ -412,7 +325,6 @@ function setupScrollMotion() {
 document.addEventListener('DOMContentLoaded', () => {
   setupCarousel();
   setupCvDialog();
-  setupPhilosophyFloat();
   setupScrollMotion();
   renderProject();
 });
