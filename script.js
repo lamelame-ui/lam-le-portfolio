@@ -355,7 +355,7 @@ function setupDocumentDialog(id) {
     pages.textContent = 'Loading…';
     show();
     try {
-      const reader = await import('./reading.js?v=reading-1215-1');
+      const reader = await import('./reading.js?v=sheets-1215-2');
       if (!signal.aborted) reader.open({ key, dialog, viewport, pages, number, total, signal });
     } catch (error) {
       if (signal.aborted) return;

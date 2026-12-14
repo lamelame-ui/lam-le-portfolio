@@ -206,13 +206,20 @@ html:has(.cv-dialog[open]) { overflow: hidden; }
 #reader-dialog .cv-scroll { background: #eee; overflow-anchor: none; }
 #reader-dialog .cv-pages { display: grid; grid-template-columns: 100%; gap: 10px; justify-items: center; text-align: center; }
 .reader-page { position: relative; background: white; }
-.reader-page > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reader-page > canvas, .reader-page > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .reader-page > a { position: absolute; }
 .reader-page > a:hover, .reader-page > a:focus-visible { outline: 1px solid #555; }
-.reader-page:empty::before, .reader-page > button, #reader-dialog .cv-pages > button {
+.reader-page:not(.loaded)::before, #reader-dialog .cv-pages > button {
   display: block; margin: 30px auto; font-size: 14px; color: #555;
 }
-.reader-page:empty::before { content: "Loading…"; }
+.reader-page:not(.loaded)::before {
+  content: "Loading…";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reader-page > img { color: transparent; font-size: 0; }
+.reader-page > .reader-alternate { top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 12px; }
 @media (max-width: 650px) {
   #reader-dialog .cv-toolbar {
     display: grid;

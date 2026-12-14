@@ -1,154 +1,125 @@
-import { getDocument, GlobalWorkerOptions } from './assets/reading/pdfjs/pdf.min.js';
-
-GlobalWorkerOptions.workerSrc = new URL('./assets/reading/pdfjs/pdf.worker.min.js', import.meta.url).href;
-
-// Spread width, page height, opening page width (PDF points), page counts per PDF part.
-// Reserve the entire document's geometry before downloading any pages.
+// Render the supplied PDF pages ahead of time, so reading never depends on
+// a PDF worker, canvas support, or the user's browser PDF settings.
+// Width, height, first-page width, total pages, lengths of the PDF fallback parts.
 const works = {
-  'made-in-hallyu': [1190.55,841.89,595.276,[5,6,5,6,11,3,3,6,22,23]],
-  'a-beckett': [1190.55,841.89,1190.55,[4,4,8]],
-  'draw-me-a-flower': [841.89,595.276,841.89,[16]],
-  'generated-skies': [1190.55,841.89,595.276,[10,11]],
-  'typography': [595.276,841.89,595.276,[5,5,10,2,1,2,2,1,2,2,1,1,1,5]],
-  'who-is-speaking': [1920,1080,1920,[3,3,6,12]],
-  'state-library': [841.89,595.276,841.89,[14,15]],
-  'collingwood': [1920,1080,1920,[18,9,9]],
-  'before-words': [419.528,595.276,419.528,[36]],
-  'gallery-to-book': [595.276,841.89,595.276,[15]]
+  'made-in-hallyu': [1190.55, 841.89, 595.276, 90, [5, 6, 5, 6, 11, 3, 3, 6, 22, 23]],
+  'a-beckett': [1190.55, 841.89, 1190.55, 16, [4, 4, 8]],
+  'draw-me-a-flower': [841.89, 595.276, 841.89, 16, [16]],
+  'generated-skies': [1190.55, 841.89, 595.276, 21, [10, 11]],
+  'typography': [595.276, 841.89, 595.276, 40, [5, 5, 10, 2, 1, 2, 2, 1, 2, 2, 1, 1, 1, 5]],
+  'who-is-speaking': [1920, 1080, 1920, 24, [3, 3, 6, 12]],
+  'state-library': [841.89, 595.276, 841.89, 29, [14, 15]],
+  'collingwood': [1920, 1080, 1920, 36, [18, 9, 9]],
+  'before-words': [419.528, 595.276, 419.528, 36, [36]],
+  'gallery-to-book': [595.276, 841.89, 595.276, 15, [15]]
 };
 
-async function pageDetails(page, view) {
-  const [text, links] = await Promise.all([page.getTextContent(), page.getAnnotations()]);
-  const layer = document.createDocumentFragment();
-  const transcript = document.createElement('span');
-  transcript.className = 'sr-only';
-  transcript.textContent = text.items.map(item => item.str).join(' ');
-  layer.append(transcript);
-  const seen = new Set();
-  for (const {url, rect} of links) {
-    if (!url?.startsWith('https://vimeo.com/') || seen.has(url)) continue;
-    seen.add(url);
-    const [x1, y1, x2, y2] = view.convertToViewportRectangle(rect);
-    const link = document.createElement('a');
-    link.setAttribute('aria-label', 'Watch on Vimeo');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    Object.assign(link.style, {
-      left: Math.min(x1, x2) / view.width * 100 + '%',
-      top: Math.min(y1, y2) / view.height * 100 + '%',
-      width: Math.abs(x2 - x1) / view.width * 100 + '%',
-      height: Math.abs(y2 - y1) / view.height * 100 + '%'
-    });
-    layer.append(link);
+const movies = {
+  "a-beckett": {
+    "10": [
+      "https://vimeo.com/1192590822?share=copy&fl=sv&fe=ci",
+      80.9942,
+      58.4253,
+      13.0808,
+      2.5872
+    ],
+    "13": [
+      "https://vimeo.com/1192590090?share=copy&fl=sv&fe=ci",
+      66.7654,
+      22.2675,
+      13.5149,
+      8.8914
+    ]
+  },
+  "draw-me-a-flower": {
+    "10": [
+      "https://vimeo.com/1195471228?share=copy&fl=sv&fe=ci",
+      19.2798,
+      20.3625,
+      69.0609,
+      51.6735
+    ]
   }
-  return layer;
+};
+
+function addMovie(node, [url, left, top, width, height]) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'Watch on Vimeo');
+  Object.assign(link.style, {
+    left: left + '%', top: top + '%', width: width + '%', height: height + '%'
+  });
+  node.append(link);
+}
+
+// A normal browser link remains usable if an individual image cannot be retrieved.
+function pdfLink(key, page, parts) {
+  let part = 0;
+  while (page > parts[part]) page -= parts[part++];
+  const suffix = part ? '-' + (part + 1) : '';
+  const link = document.createElement('a');
+  link.className = 'reader-alternate';
+  link.href = 'assets/reading/' + key + suffix + '.pdf#page=' + page;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'Open this page in PDF';
+  return link;
 }
 
 export function open({key, dialog, viewport, pages, number, total, signal}) {
-  const [width, height, firstWidth, counts] = works[key];
+  const [width, height, firstWidth, count, parts] = works[key];
+  const folder = 'assets/sheets/' + key + '/';
   dialog.classList.toggle('wide', width > height);
-  const sections = counts.map((length, i) => ({
-    length, url: './assets/reading/' + key + (i ? '-' + (i + 1) : '') + '.pdf'
-  }));
-  const items = new Map();
   const fragment = document.createDocumentFragment();
-  for (const section of sections) {
-    for (let index = 1; index <= section.length; index++) {
-      const w = items.size === 0 ? firstWidth : width;
-      const node = document.createElement('div');
-      node.className = 'reader-page';
-      node.style.width = (w / width * 100) + '%';
-      node.style.aspectRatio = w + ' / ' + height;
-      node.setAttribute('role', 'group');
-      node.setAttribute('aria-label', 'Page ' + (items.size + 1));
-      items.set(node, {node, section, index, w});
-      fragment.append(node);
-    }
+  const images = [];
+  for (let i = 1; i <= count; i++) {
+    const w = i === 1 ? firstWidth : width;
+    const node = document.createElement('div');
+    node.className = 'reader-page';
+    node.setAttribute('role', 'group');
+    node.setAttribute('aria-label', 'Page ' + i);
+    node.style.width = (w / width * 100) + '%';
+    node.style.aspectRatio = w + ' / ' + height;
+
+    const image = document.createElement('img');
+    image.alt = 'Page ' + i + ' of ' + count;
+    image.loading = i === 1 ? 'eager' : 'lazy';
+    image.decoding = 'async';
+    const src = folder + i + '.webp';
+    let retried = false;
+    image.onload = () => node.classList.add('loaded');
+    image.onerror = () => {
+      if (signal.aborted) return;
+      if (!retried) {
+        retried = true;
+        image.src = src + '?retry=1';
+        return;
+      }
+      node.classList.add('loaded');
+      node.replaceChildren(pdfLink(key, i, parts));
+    };
+    image.src = src;
+    images.push(image);
+    node.append(image);
+    const movie = movies[key]?.[i];
+    if (movie) addMovie(node, movie);
+    fragment.append(node);
   }
   pages.replaceChildren(fragment);
-  total.textContent = '/ ' + items.size;
+  total.textContent = '/ ' + count;
   number.disabled = false;
 
-  // Keep the current page and its neighbours sharp without holding every canvas in RAM.
-  const active = new Set();
-  function clearCanvas(canvas) {
-    if (canvas) canvas.width = canvas.height = 0;
-  }
-  function release(item) {
-    active.delete(item);
-    item.job?.cancel();
-    item.job = null;
-    item.token = null;
-    item.resolution = 0;
-    clearCanvas(item.node.querySelector('canvas'));
-    item.node.replaceChildren();
-  }
-  function unload(section) {
-    section.task?.destroy().catch(() => {});
-    section.task = null;
-  }
-  async function paint(item) {
-    const {node, section, w, index} = item;
-    const pixels = Math.round(Math.min(node.clientWidth * Math.max(1.65, devicePixelRatio),
-      Math.sqrt(6500000 * w / height)));
-    if (!pixels || item.resolution === pixels || signal.aborted) return;
-    item.resolution = pixels;
-    item.job?.cancel();
-    const token = item.token = {};
-    const stale = () => item.token !== token || signal.aborted;
-    let canvas;
-    try {
-      section.task ??= getDocument({url: section.url, useWasm: false, isEvalSupported: false});
-      const pdf = await section.task.promise;
-      if (stale()) return;
-      const page = await pdf.getPage(index);
-      if (stale()) return;
-      const view = page.getViewport({scale: pixels / w});
-      canvas = document.createElement('canvas');
-      canvas.setAttribute('aria-hidden', 'true');
-      canvas.width = Math.ceil(view.width);
-      canvas.height = Math.ceil(view.height);
-      item.job = page.render({canvas, viewport: view});
-      const [, details] = await Promise.all([item.job.promise, pageDetails(page, view)]);
-      if (stale()) return;
-      item.job = null;
-      clearCanvas(node.querySelector('canvas'));
-      node.replaceChildren(canvas, details);
-      page.cleanup();
-    } catch (error) {
-      if (stale()) return;
-      console.error(error);
-      const retry = document.createElement('button');
-      retry.textContent = 'Could not load this page. Try again';
-      retry.onclick = () => {
-        unload(section);
-        for (const sibling of active) {
-          if (sibling.section !== section || sibling.node.querySelector('canvas')) continue;
-          sibling.resolution = 0;
-          sibling.node.replaceChildren();
-          paint(sibling);
-        }
-      };
-      node.replaceChildren(retry);
-    } finally {
-      if (!canvas?.isConnected) clearCanvas(canvas);
-    }
-  }
-
-  const visibility = new IntersectionObserver(entries => {
-    if (signal.aborted) return;
-    for (const entry of entries) {
-      const item = items.get(entry.target);
-      if (entry.isIntersecting) {
-        active.add(item);
-        paint(item);
-      } else if (active.has(item)) release(item);
-    }
-    const inUse = new Set([...active].map(item => item.section));
-    for (const section of sections) if (section.task && !inUse.has(section)) unload(section);
-  }, {root: viewport, rootMargin: '65% 0px'});
-  items.forEach(item => visibility.observe(item.node));
+  // Screen-reader text is independent of image loading and rendering.
+  fetch(folder + 'text.json', {signal})
+    .then(response => response.ok ? response.json() : [])
+    .then(text => {
+      if (signal.aborted) return;
+      images.forEach((image, i) => {
+        if (text[i]) image.alt = text[i];
+      });
+    }).catch(() => { /* Page numbers are the fallback labels. */ });
 
   // All sheets in a particular work have equal physical height, even the half-width covers.
   const first = pages.firstElementChild;
@@ -161,11 +132,11 @@ export function open({key, dialog, viewport, pages, number, total, signal}) {
     // Several landscape sheets fit on small screens. Track the topmost readable one.
     const offset = Math.max(0, viewport.scrollTop) + Math.min(step, viewport.clientHeight) * .35;
     const bottom = viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 1;
-    number.value = bottom ? items.size : Math.min(items.size, 1 + Math.floor(offset / step));
+    number.value = bottom ? count : Math.min(count, 1 + Math.floor(offset / step));
   }
   function jump() {
     const target = Number(number.value);
-    if (Number.isInteger(target) && target > 0 && target <= items.size) {
+    if (Number.isInteger(target) && target > 0 && target <= count) {
       viewport.scrollTop = (target - 1) * stride();
     }
     viewport.focus({preventScroll: true});
@@ -177,22 +148,6 @@ export function open({key, dialog, viewport, pages, number, total, signal}) {
   }, {signal});
   number.addEventListener('change', jump, {signal});
   viewport.addEventListener('scroll', updateCounter, {signal, passive: true});
-  let timer;
-  const resize = new ResizeObserver(() => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (signal.aborted) return;
-      active.forEach(paint);
-      updateCounter();
-    }, 120);
-  });
-  resize.observe(pages);
-
-  signal.addEventListener('abort', () => {
-    visibility.disconnect();
-    resize.disconnect();
-    clearTimeout(timer);
-    active.forEach(release);
-    sections.forEach(unload);
-  }, {once: true});
+  window.addEventListener('resize', updateCounter, {signal});
+  updateCounter();
 }
