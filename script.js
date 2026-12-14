@@ -19,10 +19,14 @@ const projects = {
     cover: 'assets/projects/la-peinture/cover.jpg',
     description: 'A fashion image series developed for Phan Dang Hoang and presented during Milan Fashion Week, combining photographed fashion with digitally constructed environments.',
     artboard: 'assets/projects/la-peinture/artboard.jpg', height: 7904,
+    // Exclude both left-hand stills from the artboard, including their antialiased edges.
+    artboardClip: 'polygon(0 0, 100% 0, 100% 100%, 0 100%, ' +
+      '0 60%, 30% 60%, 30% 53.7%, 0 53.7%, ' +
+      '0 18.55%, 31% 18.55%, 31% 14.85%, 0 14.85%)',
     media: [
-      ['la-peinture-01.gif', 2.500, 14.991, 27.778, 3.429],
+      ['la-peinture-04-duo.gif', 2.500, 14.991, 27.778, 3.429],
       ['la-peinture-02.gif', 72.158, 24.212, 25.134, 5.470],
-      ['la-peinture-03.gif', 1.901, 53.814, 27.130, 6.058]
+      ['la-peinture-03-portrait.gif', 1.901, 53.814, 27.130, 6.058]
     ]
   },
   atvncg: {
@@ -253,6 +257,7 @@ function renderProject() {
   artboard.style.aspectRatio = '1440 / ' + project.height;
   const image = document.createElement('img');
   image.className = 'project-artboard-image';
+  if (project.artboardClip) image.style.clipPath = project.artboardClip;
   image.src = project.artboard;
   image.alt = project.title + ' — complete artwork and project layout.';
   image.width = 1440;
