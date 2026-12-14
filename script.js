@@ -38,7 +38,14 @@ const projects = {
     role: 'Motion Graphic Design · Album Artwork · Custom Lettering · Visual Asset Design · Art Direction', year: '2026',
     cover: 'assets/projects/thi-qua-khu/cover.jpg',
     description: 'A visual identity and motion graphics project for Lynk Lee, combining album artwork, custom lettering and designed visual assets.',
-    artboard: 'assets/projects/thi-qua-khu/artboard.jpg', height: 8491, media: []
+    artboard: 'assets/projects/thi-qua-khu/artboard.jpg', height: 8491, media: [],
+    motion: Array.from({ length: 12 }, (_, index) => {
+      const number = String(index + 1).padStart(2, '0');
+      return {
+        file: `assets/projects/thi-qua-khu/motion/frame-${number}.mp4`,
+        poster: `assets/projects/thi-qua-khu/motion/posters/frame-${number}.jpg`
+      };
+    })
   },
   'proudly-vietnamese': {
     id: 'proudly-vietnamese', displayTitle: '“Proudly Vietnamese”', title: 'Proudly Vietnamese', client: 'L’Officiel Vietnam',
@@ -84,6 +91,7 @@ const projects = {
     type: 'Integrated Campaign / Key Visual & CGI',
     role: 'Campaign Key Visual · Festive Packaging Key Visual · CGI Element Design · Photoshoot Sketching', year: '2025',
     cover: 'assets/projects/budweiser-2025/cover.jpg',
+    coverAspect: '1.915 / 1',
     description: 'An integrated campaign for Vietnamese Lunar New Year 2025, including campaign and packaging key visuals, CGI elements and photoshoot sketches.',
     artboard: 'assets/projects/budweiser-2025/artboard.jpg', height: 7904, media: [
       ['budweiser-01.gif', 34.880, 77.623, 29.970, 3.073]
@@ -94,6 +102,7 @@ const projects = {
     client: 'BAEMIN Vietnam', type: 'Brand Campaigns / Visual Identity / Digital Content',
     role: 'Campaigns, visual identities, digital content, illustration and interactive experiences', year: '2020–2023',
     cover: 'assets/projects/baemin/cover.jpg',
+    coverAspect: '1.905 / 1',
     description: 'A collection of BAEMIN work from 2020 to 2023, spanning brand campaigns, visual identities, digital content, illustration and interactive experiences.',
     artboard: 'assets/projects/baemin/artboard.jpg', height: 14400, media: [
       ['baemin-01.gif', 78.630, 33.707, 18.662, 3.197],
@@ -124,6 +133,7 @@ function makeSlide(project, current = false) {
   description.textContent = project.description;
   const link = document.createElement('a');
   link.className = 'selected-cover';
+  link.style.aspectRatio = project.coverAspect || '4 / 5';
   link.href = 'project.html?id=' + project.id;
   link.tabIndex = current ? 0 : -1;
   link.setAttribute('aria-label', 'Open ' + project.title);
@@ -249,6 +259,30 @@ function renderProject() {
     artboard.appendChild(gif);
   });
 
+  const content = [artboard];
+  if (project.motion) {
+    const motionGallery = document.createElement('section');
+    motionGallery.className = 'motion-gallery';
+    motionGallery.setAttribute('aria-label', 'Thì Quá Khứ motion visuals');
+    project.motion.forEach(({ file, poster }, index) => {
+      const figure = document.createElement('figure');
+      figure.className = 'motion-video-card';
+      const video = document.createElement('video');
+      video.className = 'motion-video';
+      video.muted = true;
+      video.autoplay = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.poster = poster;
+      video.dataset.src = file;
+      video.setAttribute('aria-label', `Thì Quá Khứ visualizer sequence ${index + 1}`);
+      figure.appendChild(video);
+      motionGallery.appendChild(figure);
+    });
+    content.push(motionGallery);
+  }
+
   const home = document.createElement('a');
   home.className = 'project-hotspot project-hotspot-home';
   home.href = 'index.html#work';
@@ -262,25 +296,59 @@ function renderProject() {
   nextLink.href = 'project.html?id=' + next.id;
   nextLink.setAttribute('aria-label', 'Next project: ' + next.title);
   artboard.append(home, previousLink, nextLink);
-  gallery.replaceChildren(artboard);
+  gallery.replaceChildren(...content);
+  setupMotionVideos(gallery);
+}
+
+function setupMotionVideos(container) {
+  const videos = [...container.querySelectorAll('.motion-video')];
+  if (!videos.length) return;
+
+  const loadAndPlay = video => {
+    if (!video.src) {
+      video.src = video.dataset.src;
+      video.load();
+    }
+    video.play().catch(() => {});
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(loadAndPlay);
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) loadAndPlay(entry.target);
+      else entry.target.pause();
+    });
+  }, { rootMargin: '120px 0px', threshold: 0.15 });
+  videos.forEach(video => observer.observe(video));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) videos.forEach(video => video.pause());
+    else videos.forEach(video => {
+      const bounds = video.getBoundingClientRect();
+      if (bounds.bottom > -120 && bounds.top < window.innerHeight + 120) loadAndPlay(video);
+    });
+  });
 }
 
 function setupPhilosophyFloat() {
   const section = document.querySelector('.philosophy-work');
   if (!section) return;
   const items = [
-    ['Fringe Furniture Show Melbourne', 430, 59, 385, 274, -7, 5, 24],
-    ['Experimental Typography — “I Think I’m Feeling Too Much to Write Properly”', 996, 48, 410, 385, 8, 6, 28],
-    ['Draw Me a Flower — Experimental Typography', 28, 390, 470, 390, -7, -5, 23],
-    ['Who Is Speaking Thus? Documentary Photography', 768, 526, 396, 274, 8, -6, 29],
-    ['Made in Hallyu publication', 370, 906, 470, 353, -8, 5, 26],
-    ['DSC Identity Design', 940, 1031, 374, 266, 7, -5, 22],
-    ['A’Beckett Sports Precinct', 28, 1350, 410, 352, 8, 5, 27],
-    ['From Gallery to Book — The Raw Humor of the Life Model', 714, 1358, 412, 389, -7, -5, 25],
-    ['Is This Collingwood?', 255, 1913, 386, 308, 7, 6, 28],
-    ['Before Words — Reading Sound publication', 774, 1810, 602, 416, -8, 6, 30],
-    ['100 Generated Skies — Socially Responsive Ads', 30, 2322, 390, 306, 7, -5, 24],
-    ['State Library design studies', 830, 2283, 575, 364, -7, 5, 27]
+    ['Fringe Furniture Show Melbourne', 430, 59, 385, 274, -15, 10, 42],
+    ['Experimental Typography — “I Think I’m Feeling Too Much to Write Properly”', 996, 48, 410, 385, 17, 12, 48],
+    ['Draw Me a Flower — Experimental Typography', 28, 390, 470, 390, -14, -12, 39],
+    ['Who Is Speaking Thus? Documentary Photography', 768, 526, 396, 274, 16, -12, 50],
+    ['Made in Hallyu publication', 370, 906, 470, 353, -17, 10, 45],
+    ['DSC Identity Design', 940, 1031, 374, 266, 14, -11, 40],
+    ['A’Beckett Sports Precinct', 28, 1350, 410, 352, 16, 12, 46],
+    ['From Gallery to Book — The Raw Humor of the Life Model', 714, 1358, 412, 389, -14, -12, 43],
+    ['Is This Collingwood?', 255, 1913, 386, 308, 15, 12, 49],
+    ['Before Words — Reading Sound publication', 774, 1810, 602, 416, -17, 12, 52],
+    ['100 Generated Skies — Socially Responsive Ads', 30, 2322, 390, 306, 14, -12, 41],
+    ['State Library design studies', 830, 2283, 575, 364, -15, 11, 47]
   ];
   const visual = document.createElement('div');
   visual.className = 'philosophy-visual';
@@ -289,8 +357,8 @@ function setupPhilosophyFloat() {
   source.className = 'philosophy-background';
   source.src = 'assets/design-philosophy.jpg';
   source.alt = '';
-  source.width = 1440;
-  source.height = 3596;
+  source.width = 2880;
+  source.height = 7192;
   source.loading = 'lazy';
   source.setAttribute('aria-hidden', 'true');
   visual.appendChild(source);
@@ -302,10 +370,25 @@ function setupPhilosophyFloat() {
     item.setAttribute('role', 'img');
     item.setAttribute('aria-label', label);
     const px = value => (value / 1440 * 100).toFixed(4) + 'cqw';
-    item.style.cssText = `--x:${px(x)};--y:${px(y)};--w:${px(width)};--h:${px(height)};--dx:${px(dx)};--dy:${px(dy)};--ndx:${px(-dx)};--ndy:${px(-dy)};--duration:${duration}s;--delay:${(index % 4) * -1.75}s;`;
+    item.style.cssText = `--x:${px(x)};--y:${px(y)};--w:${px(width)};--h:${px(height)};--dx:${px(dx)};--dy:${px(dy)};--ndx:${px(-dx)};--ndy:${px(-dy)};--dx38:${px(dx * .383)};--dx71:${px(dx * .707)};--dx92:${px(dx * .924)};--ndx38:${px(-dx * .383)};--ndx71:${px(-dx * .707)};--ndx92:${px(-dx * .924)};--dy38:${px(dy * .383)};--dy71:${px(dy * .707)};--dy92:${px(dy * .924)};--ndy38:${px(-dy * .383)};--ndy71:${px(-dy * .707)};--ndy92:${px(-dy * .924)};--duration:${duration}s;--delay:${(index % 4) * -1.75}s;`;
     mask.style.cssText = `left:${px(x)};top:${px(y)};width:${px(width)};height:${px(height)};`;
     visual.append(mask, item);
   });
+  const footer = document.createElement('footer');
+  footer.className = 'philosophy-footer';
+  [
+    ['footer-home', '#top', 'Homepage'],
+    ['footer-phone', 'tel:+61414261842', 'Call Lam Le at +61 414 261 842'],
+    ['footer-email', 'mailto:lelam281197@gmail.com', 'Email Lam Le at lelam281197@gmail.com']
+  ].forEach(([className, href, label]) => {
+    const link = document.createElement('a');
+    link.className = className;
+    link.href = href;
+    link.setAttribute('aria-label', label);
+    if (className === 'footer-email') link.id = 'contact';
+    footer.appendChild(link);
+  });
+  visual.appendChild(footer);
   section.replaceChildren(visual);
 }
 

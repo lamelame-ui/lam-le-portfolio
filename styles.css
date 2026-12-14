@@ -44,7 +44,6 @@ button, a { color: inherit; font: inherit; }
 .quote-block { min-height: 65.55cqw; padding: 1.25cqw 0 0; background: var(--blue); color: var(--red); }
 .quote-block p { margin: 0; font-size: 6.13cqw; line-height: 1.08; letter-spacing: -0.035em; font-weight: 400; }
 .philosophy-work img { display: block; width: 100%; height: auto; }
-.contact-anchor { height: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .scroll-in { opacity: 1; transform: translateY(0); transition: opacity .65s ease, transform .65s cubic-bezier(.18,.65,.24,1); }
 .has-js .scroll-in:not(.is-visible) { opacity: 0; transform: translateY(20px); }
@@ -121,20 +120,41 @@ button, a { color: inherit; font: inherit; }
   z-index: 2; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
   background-image: url("assets/design-philosophy.jpg"); background-repeat: no-repeat;
   background-size: 100cqw auto; background-position: calc(0px - var(--x)) calc(0px - var(--y));
-  animation: philosophy-drift var(--duration) ease-in-out var(--delay) infinite alternate;
+  animation: philosophy-drift var(--duration) linear var(--delay) infinite;
   will-change: transform;
 }
 @keyframes philosophy-drift {
-  0% { transform: translate(0, 0) rotate(0); }
-  34% { transform: translate(var(--dx), var(--ndy)) rotate(.12deg); }
-  68% { transform: translate(var(--ndx), var(--dy)) rotate(-.12deg); }
-  100% { transform: translate(0, 0) rotate(0); }
+  0%, 100% { transform: translate(0, var(--ndy)); }
+  6.25% { transform: translate(var(--dx38), var(--ndy92)); }
+  12.5% { transform: translate(var(--dx71), var(--ndy71)); }
+  18.75% { transform: translate(var(--dx92), var(--ndy38)); }
+  25% { transform: translate(var(--dx), 0); }
+  31.25% { transform: translate(var(--dx92), var(--dy38)); }
+  37.5% { transform: translate(var(--dx71), var(--dy71)); }
+  43.75% { transform: translate(var(--dx38), var(--dy92)); }
+  50% { transform: translate(0, var(--dy)); }
+  56.25% { transform: translate(var(--ndx38), var(--dy92)); }
+  62.5% { transform: translate(var(--ndx71), var(--dy71)); }
+  68.75% { transform: translate(var(--ndx92), var(--dy38)); }
+  75% { transform: translate(var(--ndx), 0); }
+  81.25% { transform: translate(var(--ndx92), var(--ndy38)); }
+  87.5% { transform: translate(var(--ndx71), var(--ndy71)); }
+  93.75% { transform: translate(var(--ndx38), var(--ndy92)); }
 }
+.philosophy-footer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.philosophy-footer a { position: absolute; display: block; color: transparent; font-size: 0; pointer-events: auto; }
+.philosophy-footer a:focus-visible { outline: 2px solid #111; outline-offset: 1px; }
+.footer-home { left: 40%; top: 94.15%; width: 20%; height: 1.55%; }
+.footer-phone { left: 34%; top: 96.2%; width: 32%; height: 1.4%; }
+.footer-email { left: 34%; top: 97.35%; width: 32%; height: 1.4%; }
 .detail-main { width: 100%; max-width: 1440px; padding: 0; }
 .project-pages { display: block; width: 100%; }
 .project-artboard { position: relative; width: 100%; max-width: 1440px; aspect-ratio: 1440 / 7425; margin: 0 auto; overflow: hidden; background: #fff; }
 .project-artboard-image { display: block; width: 100%; height: 100%; object-fit: fill; }
-.project-artboard-gif { position: absolute; z-index: 1; display: block; max-width: none; object-fit: fill; }
+.project-artboard-gif { position: absolute; z-index: 1; display: block; max-width: none; object-fit: contain; }
+.motion-gallery { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px 0 0; }
+.motion-video-card { aspect-ratio: 4 / 5; margin: 0; overflow: hidden; background: #000; }
+.motion-video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .project-hotspot { position: absolute; z-index: 2; display: block; background: transparent; }
 .project-hotspot:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 .project-hotspot-home { top: .4%; right: 2%; width: 12%; height: 1.5%; }
@@ -152,7 +172,7 @@ button, a { color: inherit; font: inherit; }
   .project-summary h3 { min-height: 0; margin-bottom: 24px; font-size: 26px; }
   .selected-meta { grid-template-columns: 1fr 1fr; gap: 17px 14px; font-size: 12px; }
   .selected-description { font-size: 14px; line-height: 1.3; }
-  .selected-cover { aspect-ratio: 4 / 5; }
+  .selected-cover { aspect-ratio: var(--cover-aspect, 4 / 5); }
   .carousel-controls { position: static; display: flex; justify-content: space-between; margin-top: 14px; }
   .carousel-controls button { position: static; width: 48px; height: 48px; font-size: 38px; }
   .quote-block { min-height: 0; padding: 26px 0 60px; }
@@ -171,6 +191,7 @@ button, a { color: inherit; font: inherit; }
   .project-pages { gap: 28px; }
   .project-page-number { font-size: 10px; }
   .project-nav { margin-top: 42px; padding-top: 36px; }
+  .motion-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
