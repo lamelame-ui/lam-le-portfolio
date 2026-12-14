@@ -128,11 +128,14 @@ button, a { color: inherit; font: inherit; }
   margin: 0;
 }
 .philosophy-item {
-  --travel-x: calc(var(--dx) * 100cqw / 1440);
-  --travel-y: calc(var(--dy) * 100cqw / 1440);
+  --drift-factor: 1.055;
+  --travel-x: calc(var(--dx) * var(--drift-factor) * 100cqw / 1440);
+  --travel-y: calc(var(--dy) * var(--drift-factor) * 100cqw / 1440);
+  --drift-half: calc(var(--half) / var(--drift-factor));
+  --drift-phase: calc(var(--phase) / var(--drift-factor));
   /* The two axes are a quarter cycle apart, so the group never stops. */
-  animation: drift-x var(--half) ease-in-out var(--phase) infinite alternate,
-             drift-y var(--half) ease-in-out calc(var(--phase) - var(--half) / 2) infinite alternate;
+  animation: drift-x var(--drift-half) ease-in-out var(--drift-phase) infinite alternate,
+             drift-y var(--drift-half) ease-in-out calc(var(--drift-phase) - var(--drift-half) / 2) infinite alternate;
 }
 @keyframes drift-x {
   from { transform: translateX(calc(-1 * var(--travel-x))); }
