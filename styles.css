@@ -209,6 +209,45 @@ html:has(.cv-dialog[open]) { overflow: hidden; }
 .reader-page > canvas, .reader-page > img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .reader-page > a { position: absolute; }
 .reader-page > a:hover, .reader-page > a:focus-visible { outline: 1px solid #555; }
+/* Fringe, page 3. Match the clipping rectangle, not the image bleed. */
+.reader-page .fringe-video {
+  position: absolute;
+  left: 56.25003%;
+  top: 2.79993%;
+  width: 41.19323%;
+  height: 32.60007%;
+  border: 0;
+  display: block;
+  container-type: inline-size;
+}
+.fringe-video iframe {
+  display: block;
+  border: none;
+  transform-origin: top left;
+}
+.reader-page > div.fringe-video { overflow: hidden; background: #000; }
+.reader-page > a.fringe-video { text-decoration: none; color: #090909; }
+.reader-page > a.fringe-video:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.fringe-video span {
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font-size: clamp(10px, 3.4cqw, 20px);
+  font-weight: 600;
+  line-height: 1;
+  background: #ffec21;
+  padding: .42em .62em;
+  white-space: nowrap;
+}
+.fringe-video span::before {
+  content: '';
+  border-left: .65em solid currentColor;
+  border-block: .39em solid transparent;
+}
+.fringe-video:is(:hover, :focus-visible) span { background: #111; color: #ffec21; }
 .reader-page:not(.loaded)::before, #reader-dialog .cv-pages > button {
   display: block; margin: 30px auto; font-size: 14px; color: #555;
 }

@@ -2,6 +2,8 @@
 // a PDF worker, canvas support, or the user's browser PDF settings.
 // Width, height, first-page width, total pages, lengths of the PDF fallback parts.
 const works = {
+  'fringe': [997.795, 708.661, 997.795, 8, [8]],
+  'dsc': [1920, 1080, 1920, 17, [8, 4, 2, 3]],
   'made-in-hallyu': [1190.55, 841.89, 595.276, 90, [5, 6, 5, 6, 11, 3, 3, 6, 22, 23]],
   'a-beckett': [1190.55, 841.89, 1190.55, 16, [4, 4, 8]],
   'draw-me-a-flower': [841.89, 595.276, 841.89, 16, [16]],
@@ -41,6 +43,52 @@ const movies = {
     ]
   }
 };
+
+// Use the artwork itself as the poster. Do not contact Vimeo until a click.
+function addFringePlayer(node, signal) {
+  const url = 'https://player.vimeo.com/video/1255246953?h=7bf158d9f5';
+  const poster = document.createElement('a');
+  poster.className = 'fringe-video';
+  poster.href = url;
+  poster.target = '_blank';
+  poster.rel = 'noopener';
+  poster.setAttribute('aria-label', 'View here — Play Fringe Furniture Show on Vimeo');
+  const label = document.createElement('span');
+  label.textContent = 'View here';
+  poster.append(label);
+  poster.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const slot = document.createElement('div');
+    slot.className = poster.className;
+    const frame = document.createElement('iframe');
+    frame.title = 'Fringe Furniture Show — Vimeo';
+    frame.width = '640';
+    frame.height = '360';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+    frame.allowFullscreen = true;
+    frame.src = url + '&autoplay=1&playsinline=1';
+    poster.replaceWith(slot);
+    // Vimeo renders a minimum 300px-wide player. Fit it to even narrow
+    // thumbnails, including after a reader zoom or a device rotation.
+    function fitPlayer() {
+      const {width, height} = slot.getBoundingClientRect();
+      if (!width || !height) return;
+      const scale = Math.min(1, width / 320);
+      frame.style.width = width / scale + 'px';
+      frame.style.height = height / scale + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+    fitPlayer();
+    slot.append(frame);
+    const resize = new ResizeObserver(fitPlayer);
+    resize.observe(slot);
+    signal.addEventListener('abort', () => resize.disconnect(), {once: true});
+    if (event.detail === 0) frame.focus({preventScroll: true});
+  });
+  node.append(poster);
+}
 
 function addMovie(node, [url, left, top, width, height]) {
   const link = document.createElement('a');
@@ -105,6 +153,7 @@ export function open({key, dialog, viewport, pages, number, total, signal}) {
     node.append(image);
     const movie = movies[key]?.[i];
     if (movie) addMovie(node, movie);
+    if (key === 'fringe' && i === 3) addFringePlayer(node, signal);
     fragment.append(node);
   }
   pages.replaceChildren(fragment);
