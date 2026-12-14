@@ -11,8 +11,8 @@
   <title>Lam Le — Portfolio</title>
 <link rel="icon" type="image/png" href="favicon.png?v=2">
   <link rel="preload" as="image" href="assets/design-top.jpg">
-  <link rel="stylesheet" href="styles.css?v=ai-1214-5">
-  <script src="script.js?v=projects-1214-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=cv-1214-1">
+  <script src="script.js?v=cv-1214-1" defer></script>
 </head>
 <body>
   <main class="page-shell" id="top">
@@ -21,7 +21,7 @@
       <span class="anchor-point" id="about" aria-hidden="true"></span>
       <a class="top-hotspot hotspot-about" href="#about" aria-label="About Me"></a>
       <a class="top-hotspot hotspot-work" href="#work" aria-label="Work"></a>
-      <button class="top-hotspot hotspot-cv" id="open-cv" type="button" aria-label="CV"></button>
+      <button class="top-hotspot hotspot-cv" id="open-cv" type="button" aria-haspopup="dialog" aria-controls="cv-dialog" aria-label="CV"></button>
       <a class="top-hotspot hotspot-contact" href="#contact" aria-label="Contact"></a>
       <div class="sr-only">
         <h1>Lam Le — Portfolio</h1>
@@ -41,7 +41,7 @@
         <nav class="mobile-nav" aria-label="Main navigation">
           <a href="#about-mobile">About Me</a>
           <a href="#work">Work</a>
-          <button id="open-cv-mobile" type="button">CV</button>
+          <button id="open-cv-mobile" type="button" aria-haspopup="dialog" aria-controls="cv-dialog">CV</button>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -143,12 +143,62 @@
   </main>
 
   <dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-title">
-    <button class="dialog-close" id="close-cv" type="button" aria-label="Close CV">×</button>
-    <p class="dialog-kicker">CV</p>
-    <h2 id="cv-title">Lam Le</h2>
-    <p>Melbourne, Australia · 2026</p>
-    <p>Multidisciplinary Visual Creative</p>
-    <p>Graphic Design / Art Direction / CGI &amp; VFX</p>
+    <div class="cv-toolbar">
+      <h2 id="cv-title"><span class="sr-only">Lam Le — </span>CV</h2>
+      <button type="button" id="cv-smaller" aria-label="Zoom out" disabled>−</button>
+      <button type="button" id="cv-fit" aria-label="Fit CV to width">100%</button>
+      <button type="button" id="cv-larger" aria-label="Zoom in">+</button>
+      <button type="button" id="close-cv" aria-label="Close CV">×</button>
+    </div>
+    <div class="cv-scroll" role="region" aria-label="CV pages" tabindex="0" autofocus>
+      <div class="cv-pages">
+        <section class="cv-page" aria-label="Page 1 of 3">
+          <img src="assets/cv/lam-le-1.svg" width="1191" height="1684" alt="" loading="lazy">
+          <div class="sr-only">
+            <h3>LAM LE Graphic Designer CGI/VFX Art Direction</h3>
+            <h3>( About Me )</h3>
+            <p>Graphic designer and multidisciplinary visual creative with experience across in-house brand design, agency campaigns, freelance projects and a co-founded creative studio. Works across graphic design, illustration, 3D, CGI/VFX and AR, developing campaign visuals for social media, out-of-home, events and entertainment. Combines visual development with hands-on production and collaboration with creative, marketing and production teams.</p>
+            <p>Melbourne, Australia +61 414 261 842 lelam281197@gmail.com</p>
+            <h3>( Key Skills )</h3>
+            <p>Campaign and graphic design · Visual development and art direction · Illustration · 3D design · CGI/VFX compositing and post-production · AR filter design · Social, OOH and event visuals · Photoshoot and set sketching · Client and production collaboration</p>
+          </div>
+        </section>
+        <section class="cv-page" aria-label="Page 2 of 3">
+          <img src="assets/cv/lam-le-2.svg" width="1191" height="1684" alt="" loading="lazy">
+          <div class="sr-only">
+            <h3>( Professional Experience )</h3>
+            <h3>TRIO VISUAL (Co-founder &amp; CGI/VFX Design Lead) November 2023-Present</h3>
+            <p>- Co-founded an active creative studio team focused on media and VFX projects. - Lead design and art direction for the CGI/VFX components of selected projects, from concept and look development through 3D direction, task coordination and review. - Contribute hands-on to CGI, VFX and compositing, and communicate with clients and production teams. - Selected collaborative work includes projects associated with Harper’s Bazaar Vietnam, ELLE Vietnam and L’Officiel Vietnam, as well as music and campaign work with prominent names in Vietnam’s entertainment industry.</p>
+            <p>SBHN COUTURE — FASHION FILM CGI Concept Development · Environment Design · Set Design · CGI Compositing &amp; Design</p>
+            <h3>FREELANCE GRAPHIC DESIGNER &amp; CGI/VFX ARTIST October 2024–Present</h3>
+            <p>-Deliver project-based work for direct clients and through studio collaborations. -Work across graphic design, 3D, CGI/VFX, compositing and post-production.</p>
+            <h3>PURPOSE.ANT (SENIOR GRAPHIC DESIGNER) August–November 2024</h3>
+            <p>- Contributed graphic design, CGI compositing, campaign posters, and photoshoot and set sketches for the Budweiser Festive 2025 campaign. - Worked on Nutifood’s Varna Life launch campaign.</p>
+            <p>BUDWEISER FESTIVE 2025 Graphic Design · CGI Compositing · Campaign Posters · Photoshoot/Set Sketches</p>
+            <h3>BAEMIN (GRAPHIC DESIGNER-ILLUSTRATOR) March 2020–October 2023</h3>
+            <p>- Designed campaign visuals for social media, billboards, events and other brand touchpoints. - Developed and applied illustration, 3D and AR design approaches across campaigns and events in collaboration with marketing and culture teams. - Served as the main designer for the BAEMIN Studio team, supporting visual communication for BAEMIN’s stationery sub-brand. - Designed AR filter work for the BAEMIN Studio launch campaign. Campaign reporting showed a 70% increase in engagement during its first week.</p>
+          </div>
+        </section>
+        <section class="cv-page" aria-label="Page 3 of 3">
+          <img src="assets/cv/lam-le-3.svg" width="1191" height="1684" alt="" loading="lazy">
+          <div class="sr-only">
+            <h3>SELECTED PROJECT CREDITS</h3>
+            <p>- Disney’s Snow White promotional campaign (2025) — CGI and post-production. - Milan Fashion Week fashion project (2022) — 3D effects for a fashion editorial project associated with Vogue Italia.</p>
+            <p>1st Place · L’Officiel Magazine Visual Art Competition · 2021</p>
+            <p>DISNEY’S SNOW WHITE CAMPAIGN · 2025 CGI · Post-production</p>
+            <h3>EDUCATION</h3>
+            <p>Master of Design and Communication— RMIT University Commenced July 2025</p>
+            <p>Bachelor of Art &amp; Design — FPT University</p>
+            <p>Art &amp; Design Exchange Program — Kyung Hee University Six-month exchange, 2016</p>
+            <h3>AWARDS &amp; PROFESSIONAL DEVELOPMENT</h3>
+            <p>- Winner, L’Officiel Magazine Visual Art Competition, 2021. - Winner, exhibition design recognition associated with the Ho Chi Minh City Art Council, 2020. - Time Management and Task Management certificates from BAEMIN-supported professional development courses.</p>
+            <h3>SOFTWARE</h3>
+            <p>Advanced: Adobe Photoshop, Illustrator, After Effects, InDesign and Audition; Blender, Maya and Substance Painter; Microsoft Office Intermediate: ComfyUI and AI-assisted creative workflows Other: ChatGPT, Claude and AI agents for task workflows &amp; web design.</p>
+          </div>
+          <a class="cv-work" href="#work" aria-label="Explore my work"></a>
+        </section>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>

@@ -216,6 +216,7 @@ function setupCarousel() {
   nextButton.addEventListener('click', () => move(1));
   previousButton.addEventListener('click', () => move(-1));
   document.addEventListener('keydown', event => {
+    if (event.target.closest('dialog')) return;
     if (event.target.matches('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key === 'ArrowRight') move(1);
     if (event.key === 'ArrowLeft') move(-1);
@@ -230,19 +231,51 @@ function setupCarousel() {
   renderSlots();
   if (!reducedMotion) {
     window.setInterval(() => {
-      if (!paused && !document.hidden && !isMoving) move(1);
+      if (!paused && !document.hidden && !isMoving && !document.querySelector('dialog[open]')) move(1);
     }, 7000);
   }
 }
 
 function setupCvDialog() {
   const dialog = document.getElementById('cv-dialog');
-  const openers = [document.getElementById('open-cv'), document.getElementById('open-cv-mobile')].filter(Boolean);
-  const close = document.getElementById('close-cv');
-  if (!dialog || !close) return;
-  openers.forEach(button => button.addEventListener('click', () => dialog.showModal()));
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  if (!dialog) return;
+  const viewport = dialog.querySelector('.cv-scroll');
+  const pages = dialog.querySelector('.cv-pages');
+  const smaller = dialog.querySelector('#cv-smaller');
+  const larger = dialog.querySelector('#cv-larger');
+  const fit = dialog.querySelector('#cv-fit');
+  let zoom = 100;
+
+  function setZoom(value) {
+    // Start at the left column on phones. After panning, keep the reading position.
+    const keepLeft = viewport.clientWidth < 600 && viewport.scrollLeft === 0;
+    const keepTop = viewport.scrollTop === 0;
+    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / pages.offsetWidth;
+    const y = (viewport.scrollTop + viewport.clientHeight / 2) / pages.offsetHeight;
+    zoom = Math.max(100, Math.min(250, value));
+    pages.style.width = zoom + '%';
+    fit.textContent = zoom + '%';
+    smaller.disabled = zoom === 100;
+    larger.disabled = zoom === 250;
+    viewport.scrollLeft = keepLeft ? 0 : x * pages.offsetWidth - viewport.clientWidth / 2;
+    viewport.scrollTop = keepTop ? 0 : y * pages.offsetHeight - viewport.clientHeight / 2;
+  }
+
+  document.querySelectorAll('[aria-controls="cv-dialog"]').forEach(button => {
+    button.addEventListener('click', () => {
+      dialog.showModal();
+      setZoom(100);
+      viewport.scrollTo(0, 0);
+    });
+  });
+  smaller.addEventListener('click', () => setZoom(zoom - 25));
+  larger.addEventListener('click', () => setZoom(zoom + 25));
+  fit.addEventListener('click', () => setZoom(100));
+  dialog.querySelector('#close-cv').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.cv-work').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
 }
 
 function renderProject() {
