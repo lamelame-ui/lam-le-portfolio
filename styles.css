@@ -124,8 +124,8 @@ html:has(.cv-dialog[open]) { overflow: hidden; }
 }
 .cv-toolbar button:disabled { opacity: .3; cursor: default; }
 .cv-toolbar button:enabled:hover { background: #f3f3f3; }
-#cv-fit { min-width: 52px; font-size: 14px; font-variant-numeric: tabular-nums; }
-#close-cv { margin-left: 8px; font-size: 30px; }
+#cv-fit, #reader-fit { min-width: 52px; font-size: 14px; font-variant-numeric: tabular-nums; }
+#close-cv, #close-reader { margin-left: 8px; font-size: 30px; }
 .cv-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .cv-scroll:focus-visible { outline: 1px solid #777; outline-offset: -1px; }
 .cv-page { position: relative; }
@@ -198,6 +198,37 @@ html:has(.cv-dialog[open]) { overflow: hidden; }
 }
 .selected-track.no-transition { transition: none !important; }
 .selected-inner { position: relative; inset: auto; flex: 0 0 33.333333%; width: 33.333333%; height: 100%; }
+#reader-dialog.wide { width: min(1160px, calc(100% - 24px)); }
+#reader-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.reader-position { display: flex; align-items: center; flex: none; margin: 0 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+#reader-number { width: 32px; height: 30px; border: none; background: #f3f3f3; border-radius: 0; text-align: center; font-size: 16px; padding: 0; color: inherit; }
+#reader-total { margin-left: 5px; min-width: 4ch; }
+#reader-dialog .cv-scroll { background: #eee; overflow-anchor: none; }
+#reader-dialog .cv-pages { display: grid; grid-template-columns: 100%; gap: 10px; justify-items: center; text-align: center; }
+.reader-page { position: relative; background: white; }
+.reader-page > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reader-page > a { position: absolute; }
+.reader-page > a:hover, .reader-page > a:focus-visible { outline: 1px solid #555; }
+.reader-page:empty::before, .reader-page > button, #reader-dialog .cv-pages > button {
+  display: block; margin: 30px auto; font-size: 14px; color: #555;
+}
+.reader-page:empty::before { content: "Loading…"; }
+@media (max-width: 650px) {
+  #reader-dialog .cv-toolbar {
+    display: grid;
+    padding: 0 0 0 12px;
+    grid-template-columns: 1fr 44px 52px 44px 44px;
+  }
+  #reader-title {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    line-height: 1.25;
+    white-space: normal;
+    padding: 10px 10px 0 0;
+  }
+  .reader-position { margin: 0; font-size: 13px; }
+  #reader-dialog #close-reader { margin-left: 0; }
+}
 .selected-cover img { opacity: 1; }
 /* Coordinates in the Illustrator homepage, measured from the end of the blue panel. */
 .philosophy-work {
@@ -213,6 +244,8 @@ html:has(.cv-dialog[open]) { overflow: hidden; }
   width: calc(var(--w) * 100% / 1440);
   margin: 0;
 }
+.philosophy-item > img { display: block; width: 100%; height: auto; }
+a.philosophy-item:focus-visible { outline: 2px solid; outline-offset: 4px; }
 .philosophy-item {
   --drift-factor: 1.055;
   --travel-x: calc(var(--dx) * var(--drift-factor) * 100cqw / 1440);

@@ -183,7 +183,7 @@ function setupWorkIndex() {
         select(list, link);
         history.replaceState({ ...history.state, workIndex: { list: list.id, row } }, '');
         // Preserve normal fragment scrolling, new tabs and modified clicks.
-        if (link.hash === '#philosophy' || event.ctrlKey || event.metaKey ||
+        if (link.dataset.reading || link.hash === '#philosophy' || event.ctrlKey || event.metaKey ||
             event.shiftKey || event.altKey || event.button !== 0) return;
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           event.preventDefault();
@@ -290,14 +290,14 @@ function setupCarousel() {
   }
 }
 
-function setupCvDialog() {
-  const dialog = document.getElementById('cv-dialog');
+function setupDocumentDialog(id) {
+  const dialog = document.getElementById(id + '-dialog');
   if (!dialog) return;
   const viewport = dialog.querySelector('.cv-scroll');
   const pages = dialog.querySelector('.cv-pages');
-  const smaller = dialog.querySelector('#cv-smaller');
-  const larger = dialog.querySelector('#cv-larger');
-  const fit = dialog.querySelector('#cv-fit');
+  const smaller = dialog.querySelector('#' + id + '-smaller');
+  const larger = dialog.querySelector('#' + id + '-larger');
+  const fit = dialog.querySelector('#' + id + '-fit');
   let zoom = 100;
 
   function setZoom(value) {
@@ -305,31 +305,88 @@ function setupCvDialog() {
     const keepLeft = viewport.clientWidth < 600 && viewport.scrollLeft === 0;
     const keepTop = viewport.scrollTop === 0;
     const x = (viewport.scrollLeft + viewport.clientWidth / 2) / pages.offsetWidth;
-    const y = (viewport.scrollTop + viewport.clientHeight / 2) / pages.offsetHeight;
+    const anchor = id === 'reader' ? 0 : viewport.clientHeight / 2;
+    const y = (viewport.scrollTop + anchor) / Math.max(1, pages.offsetHeight);
     zoom = Math.max(100, Math.min(250, value));
     pages.style.width = zoom + '%';
     fit.textContent = zoom + '%';
     smaller.disabled = zoom === 100;
     larger.disabled = zoom === 250;
     viewport.scrollLeft = keepLeft ? 0 : x * pages.offsetWidth - viewport.clientWidth / 2;
-    viewport.scrollTop = keepTop ? 0 : y * pages.offsetHeight - viewport.clientHeight / 2;
+    viewport.scrollTop = keepTop ? 0 : y * pages.offsetHeight - anchor;
   }
 
-  document.querySelectorAll('[aria-controls="cv-dialog"]').forEach(button => {
-    button.addEventListener('click', () => {
-      dialog.showModal();
-      setZoom(100);
-      viewport.scrollTo(0, 0);
-    });
-  });
+  function show() {
+    dialog.showModal();
+    setZoom(100);
+    viewport.scrollTo(0, 0);
+  }
+
   smaller.addEventListener('click', () => setZoom(zoom - 25));
   larger.addEventListener('click', () => setZoom(zoom + 25));
   fit.addEventListener('click', () => setZoom(100));
-  dialog.querySelector('#close-cv').addEventListener('click', () => dialog.close());
-  dialog.querySelector('.cv-work').addEventListener('click', () => dialog.close());
+  dialog.querySelector('#close-' + id).addEventListener('click', () => dialog.close());
+  dialog.querySelector('.cv-work')?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
+  if (id === 'cv') {
+    document.querySelectorAll('[aria-controls="cv-dialog"]').forEach(button => {
+      button.addEventListener('click', show);
+    });
+    return;
+  }
+
+  const title = dialog.querySelector('#reader-title');
+  const number = dialog.querySelector('#reader-number');
+  const total = dialog.querySelector('#reader-total');
+  const works = new Map([...document.querySelectorAll('#list-experimental [data-reading]')]
+    .map(link => [link.dataset.reading, link.querySelector('span').textContent.slice(4)]));
+  let session;
+
+  async function openWork(key) {
+    session?.abort();
+    session = new AbortController();
+    const { signal } = session;
+    title.textContent = title.title = works.get(key);
+    number.value = '1';
+    number.disabled = true;
+    total.textContent = '';
+    pages.textContent = 'Loading…';
+    show();
+    try {
+      const reader = await import('./reading.js?v=reading-1215-1');
+      if (!signal.aborted) reader.open({ key, dialog, viewport, pages, number, total, signal });
+    } catch (error) {
+      if (signal.aborted) return;
+      console.error(error);
+      const retry = document.createElement('button');
+      retry.textContent = 'Could not load the reader. Try again';
+      retry.onclick = () => openWork(key);
+      pages.replaceChildren(retry);
+    }
+  }
+
+  for (const link of document.querySelectorAll('[data-reading]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      openWork(link.dataset.reading);
+    });
+  }
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    session?.abort();
+    pages.replaceChildren();
+    const url = new URL(location.href);
+    if (url.searchParams.has('read')) {
+      url.searchParams.delete('read');
+      history.replaceState(history.state, '', url);
+    }
+  });
+
+  const direct = new URLSearchParams(location.search).get('read');
+  if (works.has(direct)) openWork(direct);
 }
 
 function renderProject() {
@@ -470,7 +527,8 @@ function setupScrollMotion() {
 document.addEventListener('DOMContentLoaded', () => {
   setupWorkIndex();
   setupCarousel();
-  setupCvDialog();
+  setupDocumentDialog('cv');
+  setupDocumentDialog('reader');
   setupScrollMotion();
   renderProject();
 });
