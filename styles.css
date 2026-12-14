@@ -150,9 +150,19 @@ button, a { color: inherit; font: inherit; }
 .footer-home { left: 40%; top: 0; width: 14%; height: 30%; }
 .footer-phone { left: 36%; top: 46%; width: 22%; height: 26%; }
 .footer-email { left: 34%; top: 72%; width: 26%; height: 28%; }
-.detail-main { width: 100%; max-width: 1440px; padding: 0; }
+.detail-main { width: 100%; max-width: 1440px; padding: 0; container-type: inline-size; }
 .project-pages { display: block; width: 100%; }
-.project-artboard { position: relative; width: 100%; max-width: 1440px; aspect-ratio: 1440 / 7425; margin: 0 auto; overflow: hidden; background: #fff; }
+.project-opening { display: block; width: 100%; height: auto; }
+.project-body { display: flow-root; overflow: clip; }
+/* Replace the printed header and footer (110 and 400 units on a 1440-wide
+   artboard) with links in document flow, independent of the project's length. */
+.project-artboard {
+  position: relative;
+  width: 100%;
+  margin: calc(-110 / 1440 * 100%) auto calc(-400 / 1440 * 100%);
+  overflow: hidden;
+  background: #fff;
+}
 .project-artboard-image { display: block; width: 100%; height: 100%; object-fit: fill; }
 .project-artboard-gif { position: absolute; z-index: 1; display: block; max-width: none; object-fit: contain; }
 .project-frame { position: absolute; overflow: hidden; background: white; }
@@ -166,11 +176,39 @@ button, a { color: inherit; font: inherit; }
 }
 .project-film video { display: block; width: 100%; height: auto; object-fit: contain; background: #000; }
 .project-lettering { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.project-hotspot { position: absolute; z-index: 2; display: block; background: transparent; }
-.project-hotspot:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
-.project-hotspot-home { top: .4%; right: 2%; width: 12%; height: 1.5%; }
-.project-hotspot-previous { left: 3%; bottom: 3.2%; width: 22%; height: 1.7%; }
-.project-hotspot-next { right: 3%; bottom: 3.2%; width: 22%; height: 1.7%; }
+.project-header, .project-footer { --label-size: max(32px, 3.47222cqw); display: flex; }
+.project-header {
+  justify-content: flex-end;
+  align-items: center;
+  height: max(56px, 7.63889cqw);
+  padding-right: 4.6%;
+}
+.project-footer {
+  flex-direction: column;
+  justify-content: space-between;
+  height: max(206px, 27.77778cqw);
+  padding: max(10px, 3.47222cqw) 0 max(12px, 1.38889cqw);
+}
+.project-paging, .project-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.project-paging { padding: 0 5.41667%; }
+.project-contact { padding: 0 2%; align-items: flex-end; }
+.project-header a, .project-footer a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: max(44px, 4.16667cqw);
+  padding: 0 6px;
+  margin-inline: -6px;
+}
+.project-header a:hover, .project-footer a:hover { opacity: .65; }
+.project-header a:focus-visible, .project-footer a:focus-visible { outline: 2px solid #111; }
+.project-header img, .project-footer a img { display: block; width: auto; height: var(--label-size); }
+.project-contact > img { width: min(20%, max(92px, 10cqw)); height: auto; margin-bottom: max(9px, .55cqw); }
+.project-contact > img:last-child { width: min(34%, max(165px, 17.92cqw)); margin-bottom: max(8px, .42cqw); }
 @media (max-width: 760px) {
   .desktop-top { display: none; }
   .mobile-top { display: block; }

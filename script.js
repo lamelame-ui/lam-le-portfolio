@@ -11,6 +11,7 @@ const projects = {
     id: 'elle', displayTitle: '“A Stroll”', title: 'A Stroll', client: 'ELLE Vietnam', type: 'Fashion Editorial / CGI',
     role: 'CGI Artist · 3D Design · Visual Effects', year: '2026', cover: 'assets/projects/elle/cover.jpg',
     description: 'A surreal fashion editorial exploring the relationship between couture, digital environments and visual storytelling.',
+    opening: { height: 2274, resumeY: 1945, alt: 'A Stroll — ELLE Vietnam, project details, visual development and editorial cover' },
     artboard: 'assets/projects/elle/artboard.jpg', height: 14400, media: []
   },
   'la-peinture': {
@@ -124,6 +125,7 @@ const projects = {
     cover: 'assets/projects/baemin/cover.jpg',
     coverAspect: '1.905 / 1',
     description: 'A collection of BAEMIN work from 2020 to 2023, spanning brand campaigns, visual identities, digital content, illustration and interactive experiences.',
+    opening: { height: 645, resumeY: 210, alt: 'BAEMIN — Selected Works 2020–2023, project details and campaign artwork' },
     artboard: 'assets/projects/baemin/artboard.jpg', height: 14400, media: [
       ['baemin-01.gif', 78.630, 33.707, 18.662, 3.197],
       ['baemin-02.gif', 58.213, 33.707, 18.980, 3.252],
@@ -134,6 +136,10 @@ const projects = {
   }
 };
 const order = ['hermes', 'elle', 'la-peinture', 'atvncg', 'thi-qua-khu', 'proudly-vietnamese', 'lofficiel-2024', 'snow-white', 'sbhn-couture', 'budweiser-2025', 'baemin'];
+
+function projectUrl(id) {
+  return 'project.html?id=' + encodeURIComponent(id) + '&v=projects-1214-1';
+}
 
 function makeSlide(project, current = false) {
   const slide = document.createElement('article');
@@ -154,7 +160,7 @@ function makeSlide(project, current = false) {
   const link = document.createElement('a');
   link.className = 'selected-cover';
   link.style.aspectRatio = project.coverAspect || '4 / 5';
-  link.href = 'project.html?id=' + project.id;
+  link.href = projectUrl(project.id);
   link.tabIndex = current ? 0 : -1;
   link.setAttribute('aria-label', 'Open ' + project.title);
   const image = document.createElement('img');
@@ -329,20 +335,32 @@ function renderProject() {
     }
   }
 
-  const home = document.createElement('a');
-  home.className = 'project-hotspot project-hotspot-home';
-  home.href = 'index.html#work';
-  home.setAttribute('aria-label', 'Homepage');
-  const previousLink = document.createElement('a');
-  previousLink.className = 'project-hotspot project-hotspot-previous';
-  previousLink.href = 'project.html?id=' + previous.id;
-  previousLink.setAttribute('aria-label', 'Previous project: ' + previous.title);
-  const nextLink = document.createElement('a');
-  nextLink.className = 'project-hotspot project-hotspot-next';
-  nextLink.href = 'project.html?id=' + next.id;
-  nextLink.setAttribute('aria-label', 'Next project: ' + next.title);
-  artboard.append(home, previousLink, nextLink);
-  gallery.replaceChildren(artboard);
+  // Keep the original coordinate system for GIFs and films. The two longest
+  // Illustrator exports start partway into their first image.
+  const body = document.createElement('div');
+  body.className = 'project-body';
+  body.appendChild(artboard);
+  gallery.replaceChildren(body);
+  if (project.opening) {
+    const opening = document.createElement('img');
+    opening.className = 'project-opening';
+    opening.alt = project.opening.alt;
+    opening.width = 1440;
+    opening.height = project.opening.height;
+    opening.fetchPriority = 'high';
+    opening.src = 'assets/projects/' + project.id + '/opening.jpg';
+    gallery.prepend(opening);
+    artboard.style.marginTop = -(project.opening.resumeY / 1440 * 100) + '%';
+  }
+
+  for (const [id, label, target] of [
+    ['project-prev', 'Previous', previous],
+    ['project-next', 'Next', next]
+  ]) {
+    const link = document.getElementById(id);
+    link.href = projectUrl(target.id);
+    link.setAttribute('aria-label', label + ' project: ' + target.title);
+  }
 }
 
 function setupScrollMotion() {
