@@ -108,6 +108,11 @@ const projects = {
     cover: 'assets/projects/budweiser-2025/cover.jpg',
     coverAspect: '1.915 / 1',
     description: 'An integrated campaign for Vietnamese Lunar New Year 2025, including campaign and packaging key visuals, CGI elements and photoshoot sketches.',
+    film: {
+      file: 'budweiser-2025.mp4', poster: 'budweiser-2025-poster.jpg',
+      x: 36, y: 993.003, width: 1365.816, height: 768.272, videoWidth: 1280, videoHeight: 720,
+      anchorMargin: '2.5vh'
+    },
     artboard: 'assets/projects/budweiser-2025/artboard.jpg', height: 7904, media: [
       ['budweiser-01.gif', 34.880, 77.623, 29.970, 3.073]
     ]
@@ -271,6 +276,7 @@ function renderProject() {
     const frame = document.createElement('div');
     frame.id = 'film';
     frame.className = 'project-frame project-film';
+    if (film.anchorMargin) frame.style.scrollMarginTop = film.anchorMargin;
     frame.style.left = film.x / 1440 * 100 + '%';
     frame.style.top = film.y / project.height * 100 + '%';
     frame.style.width = film.width / 1440 * 100 + '%';
