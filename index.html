@@ -2,6 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Keep previously shared GitHub links usable if the new host is unavailable.
+    (() => {
+      if (location.hostname !== 'lamelame-ui.github.io') return;
+      const original = location.href;
+      const origin = 'https://lamleportfolio.pages.dev';
+      const page = location.pathname.endsWith('/project.html') ? '/project' : '/';
+      const controller = new AbortController();
+      const cancel = () => controller.abort();
+      const timer = setTimeout(cancel, 2000);
+      window.addEventListener('pointerdown', cancel, {once: true});
+      window.addEventListener('keydown', cancel, {once: true});
+      fetch(origin + '/portfolio-ready.txt', {
+        signal: controller.signal, credentials: 'omit', cache: 'no-store', redirect: 'error'
+      }).then(res => res.ok ? res.text() : '').then(marker => {
+        if (marker.trim() === 'lam-le-portfolio-2026' && location.href === original && !controller.signal.aborted) {
+          location.replace(origin + page + location.search + location.hash);
+        }
+      }).catch(() => {}).finally(() => {
+        clearTimeout(timer);
+        window.removeEventListener('pointerdown', cancel);
+        window.removeEventListener('keydown', cancel);
+      });
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Lam Le — Portfolio. Selected works and visual experiments. Melbourne, Australia · 2026.">
